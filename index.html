@@ -1,0 +1,3138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2A4036" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:title" content="Guía de acompañamiento ante el glioblastoma | Apoyo práctico para familias" />
+  <meta property="og:description" content="Guía práctica para familias y cuidadores en España: comprender el glioblastoma, qué hacer, cuidados en casa, recursos y un espacio para desahogarte." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <title>Guía de acompañamiento ante el glioblastoma | Apoyo práctico para familias</title>
+  <meta name="description" content="Guía práctica y humana para familias y cuidadores en España: qué es el glioblastoma, qué hacer, cuidados en casa, medicación, recursos verificados y un espacio para desahogarte." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232A4036'/%3E%3Cpath d='M16 8c-3 0-5.5 2.5-5.5 5.5 0 2.2 1.3 4.1 3.2 5l-.7 4.5h6l-.7-4.5c1.9-.9 3.2-2.8 3.2-5C21.5 10.5 19 8 16 8z' fill='%23FAF7F2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --bg-stone: #F1ECE2;
+      --bg-card: #FFFFFF;
+      --ink: #171A1F;
+      --ink-muted: #4A505B;
+      --sage: #2A4036;
+      --sage-light: #3D5B4D;
+      --sage-soft: #E9EFEA;
+      --bronze: #9A7448;
+      --bronze-soft: #F5EFE6;
+      --border: #E2DBD0;
+      --border-strong: #CFC4B4;
+      --alert-red: #8F2D2D;
+      --alert-red-bg: #FDF3F3;
+      --alert-amber: #8A5A1E;
+      --alert-amber-bg: #FDF8F0;
+      --alert-green: #2A4036;
+      --alert-green-bg: #F1F6F3;
+      --radius: 16px;
+      --shadow-sm: 0 4px 18px rgba(23, 26, 31, 0.04);
+      --shadow-md: 0 12px 32px rgba(23, 26, 31, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    :focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      position: fixed;
+      left: 16px;
+      top: 16px;
+      width: auto;
+      height: auto;
+      padding: 10px 14px;
+      background: var(--sage);
+      color: #fff;
+      border-radius: 10px;
+      z-index: 500;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    section[id] { scroll-margin-top: 110px; }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .container-narrow {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Barra de progreso de lectura */
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sage), var(--bronze));
+      z-index: 300;
+      transition: width 0.12s ease-out;
+    }
+
+    /* Notificación discreta */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 260;
+      background: var(--sage);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast-msg.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cabecera centrada */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 14px 0;
+    }
+    .brand {
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--bronze);
+      font-weight: 600;
+    }
+    nav.main-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .header-search {
+      position: absolute;
+      right: 0;
+      top: 16px;
+    }
+    nav.main-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 7px 15px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    nav.main-nav a:hover {
+      background: var(--bg-stone);
+      color: var(--ink);
+    }
+    nav.main-nav a.nav-cta {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+    nav.main-nav a.nav-cta:hover {
+      background: var(--sage-light);
+    }
+
+    /* Hero centrado */
+    .hero {
+      padding: 84px 0 72px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 8%, rgba(154, 116, 72, 0.09), transparent 55%),
+                  radial-gradient(circle at 20% 85%, rgba(42, 64, 54, 0.06), transparent 45%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero > .container { position: relative; z-index: 2; }
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      color: var(--sage);
+    }
+    .hero-visual svg { width: 100%; height: 100%; display: block; }
+    .hero-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: 0.9;
+    }
+    .hero-glow.a { width: 320px; height: 320px; left: -60px; top: 20px; background: radial-gradient(circle, rgba(154,116,72,0.16), rgba(154,116,72,0)); }
+    .hero-glow.b { width: 280px; height: 280px; right: -40px; top: 40px; background: radial-gradient(circle, rgba(42,64,54,0.12), rgba(42,64,54,0)); }
+    @media (max-width: 860px){
+      .hero-visual { opacity: 0.75; }
+      .hero-glow.a { width: 220px; height: 220px; left: -70px; }
+      .hero-glow.b { width: 200px; height: 200px; right: -70px; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--bronze);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2.45rem, 5vw, 3.85rem);
+      max-width: 840px;
+      margin: 0 auto 22px;
+      letter-spacing: -0.015em;
+    }
+    .hero p.lead {
+      font-size: 1.12rem;
+      color: var(--ink-muted);
+      max-width: 710px;
+      margin: 0 auto 34px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .page-search {
+      position: relative;
+      margin: 0;
+      text-align: left;
+    }
+    .search-toggle-btn {
+      width:40px; height:40px; padding:0; border:1px solid transparent; border-radius:999px;
+      background: transparent; color:var(--ink-muted); cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .search-toggle-btn:hover, .search-toggle-btn[aria-expanded="true"] { background:#F3EFE8; color:var(--sage); border-color:#DDD5C8; }
+    .search-toggle-btn svg { width:18px; height:18px; display:block; }
+    .page-search-panel {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      width: min(360px, calc(100vw - 48px));
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: var(--shadow-md);
+      z-index: 140;
+    }
+    .page-search.open .page-search-panel { display:block; }
+    .page-search-row { display:flex; gap:8px; align-items:center; }
+    .search-input-wrap { position:relative; flex:1 1 180px; min-width:0; }
+    .search-icon {
+      position:absolute; left:12px; top:50%; transform:translateY(-50%);
+      width:15px; height:15px; color:#8A847A; pointer-events:none;
+    }
+    .page-search-row input {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px 10px 36px;
+      border: 1px solid #DDD5C8;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.86rem;
+      color: var(--ink);
+      background: #fff;
+    }
+    .page-search-row input::placeholder { color:#8A847A; }
+    .page-search-row input:focus { outline:none; border-color: #B9B09F; box-shadow: 0 0 0 3px rgba(42,64,54,0.05); }
+    .search-btn {
+      width:36px; height:36px; padding:0; border:1px solid #DDD5C8; border-radius:999px;
+      background: #FAF7F2; color:#6F6A62; cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .search-btn:hover { background:#F3EFE8; color:var(--sage); border-color:#CFC6B8; }
+    .search-btn svg { width:15px; height:15px; display:block; }
+    .search-clear { background:none; border:none; color:#8A847A; font:inherit; font-size:0.76rem; padding:6px 2px; cursor:pointer; text-decoration:underline; text-underline-offset:2px; white-space:nowrap; }
+    .search-clear:hover { color:var(--ink); }
+    .page-search-status { margin-top:8px; font-size:0.76rem; color:var(--ink-muted); min-height:1.1em; padding:0 4px; }
+    .visually-hidden { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; border:0; }
+    @media (max-width: 860px) {
+      .header-search { top: 12px; }
+      .page-search-panel { width: min(320px, calc(100vw - 32px)); }
+    }
+    .search-hit {
+      outline: 3px solid rgba(154,116,72,0.35);
+      background: #FFF8E8 !important;
+      border-radius: 8px;
+      transition: background 0.2s ease;
+    }
+    .sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; border:0; }
+    .quick-help {
+      margin-top: 28px;
+      display: flex;
+      gap: 10px 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+    .quick-help span {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .quick-help strong { color: var(--ink); }
+    .start-grid { margin-top: 10px; }
+    .start-card { display:block; text-decoration:none; color:inherit; border:1px solid var(--border); border-radius:16px; padding:22px; background:var(--bg-card); box-shadow:var(--shadow-sm); transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+    .start-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #CFC4B4; }
+    .start-icon { width:38px; height:38px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; background:var(--sage-soft); color:var(--sage); margin-bottom:12px; font-size:1.1rem; }
+    .start-card h3 { font-size:1.45rem; margin-bottom:8px; }
+    .start-card p { color:var(--ink-muted); font-size:0.92rem; margin-bottom:10px; }
+    .start-card .go { font-size:0.82rem; font-weight:700; color:var(--sage); }
+    .emergency-fab { position: fixed; right: 18px; bottom: 18px; z-index: 240; background: #A63A2B; color:#fff; border:none; border-radius:999px; padding:12px 16px; font: inherit; font-size:0.86rem; font-weight:700; box-shadow: 0 10px 24px rgba(166,58,43,0.28); cursor:pointer; text-decoration:none; }
+    .emergency-fab:hover { background:#8F2D2D; }
+    .modal-overlay { position:fixed; inset:0; background:rgba(43,40,37,0.42); display:none; align-items:center; justify-content:center; padding:20px; z-index:500; }
+    .modal-overlay.open { display:flex; }
+    .modal-card { width:min(920px, 100%); max-height:calc(100vh - 40px); overflow:auto; background:#FFFDFC; border:1px solid #E7D8D5; border-radius:18px; box-shadow:0 20px 50px rgba(0,0,0,0.18); padding:24px; position:relative; }
+    .modal-close { position:sticky; top:0; float:right; margin-left:10px; border:1px solid var(--border); background:#fff; color:var(--ink-muted); border-radius:999px; width:36px; height:36px; font:inherit; cursor:pointer; }
+    .modal-close:hover { background:var(--bg-stone); color:var(--ink); }
+    .modal-kicker { display:inline-block; font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--alert-red); margin-bottom:8px; }
+    .modal-card h3 { margin-bottom:10px; padding-right:40px; }
+    .modal-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px 24px; margin-top:10px; }
+    .modal-grid ul { padding-left:20px; }
+    .modal-grid li { margin-bottom:8px; }
+    .modal-note { font-size:0.84rem; color:var(--ink-muted); margin-top:12px; }
+    .modal-actions { margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+    @media (max-width: 760px) { .modal-grid { grid-template-columns:1fr; } .modal-card { padding:18px; } }
+    html.text-large { font-size: 18px; }
+    .text-toggle { background:transparent; border:1px solid var(--border); border-radius:999px; padding:6px 10px; font:inherit; font-size:0.78rem; font-weight:700; color:var(--ink-muted); cursor:pointer; line-height:1.2; }
+    .text-toggle:hover { background:var(--sage-soft); color:var(--sage); }
+    .text-toggle[aria-pressed="true"] { background:var(--sage-soft); color:var(--sage); border-color:var(--sage); }
+    .print-sheet { margin-top: 24px; border:1px solid #D8D0C2; border-radius: 14px; padding: 20px; background:#fff; }
+    .print-sheet h4 { font-size:1.25rem; margin-bottom:4px; }
+    .sheet-sub { font-size:0.82rem; color:var(--ink-muted); margin-bottom:10px; }
+    .sheet-grid { display:grid; grid-template-columns: repeat(2,1fr); gap:10px 14px; margin-top:12px; }
+    .sheet-field { min-height: 42px; border-bottom: 1px solid #D9D2C6; padding:8px 0; font-size:0.88rem; color:var(--ink-muted); }
+    .sheet-field strong { color:var(--ink); font-weight:600; }
+    .sheet-field.full { grid-column: 1 / -1; }
+    .sheet-input { width:100%; border:none; border-bottom:1px dashed #D2CABB; background:transparent; padding:4px 0; font:inherit; font-size:0.9rem; color:var(--ink); outline:none; }
+    .sheet-input:focus { border-bottom-color: var(--sage); }
+    .sheet-line-input { display:block; width:100%; border:none; border-bottom:1px solid #DDD5C8; background:transparent; padding:8px 0; font:inherit; font-size:0.88rem; color:var(--ink); outline:none; }
+    .sheet-line-input:focus { border-bottom-color: var(--sage); }
+    .sheet-block { margin-top:14px; border:1px solid #DDD5C8; border-radius:10px; padding:12px; min-height:90px; }
+    .sheet-block .label { font-size:0.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-muted); font-weight:700; margin-bottom:6px; }
+    .sheet-lines { min-height:72px; background-image: linear-gradient(to bottom, transparent 31px, #E6DFD2 32px); background-size: 100% 32px; }
+    .sheet-textarea { width:100%; min-height:88px; border:none; background-image: linear-gradient(to bottom, transparent 31px, #E6DFD2 32px); background-size: 100% 32px; line-height:32px; padding:0; font:inherit; font-size:0.9rem; color:var(--ink); resize:vertical; outline:none; }
+    .sheet-alert { margin-top:14px; padding:10px 12px; border-radius:10px; background:#FDF6F5; border:1px solid #F0D8D5; font-size:0.84rem; color:#6F2C2C; }
+    .sheet-checks { display:flex; flex-wrap:wrap; gap:8px 14px; margin-top:8px; }
+    .sheet-checks label { font-size:0.84rem; color:var(--ink); display:inline-flex; gap:6px; align-items:center; }
+    .sheet-footer-notes { margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; font-size:0.78rem; color:var(--ink-muted); }
+    .sheet-footer-notes span { background:#F8F5EF; border:1px solid #EAE3D8; padding:4px 8px; border-radius:999px; }
+    .mini-note { font-size:0.8rem; color:var(--ink-muted); margin-top:10px; }
+    .data-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    @media print {
+      body.print-single-sheet * { visibility: hidden !important; }
+      body.print-single-sheet #urgency-sheet, body.print-single-sheet #urgency-sheet * { visibility: visible !important; }
+      body.print-single-sheet #urgency-sheet { position: absolute; left: 0; top: 0; width: 100%; margin: 0; border: 1px solid #999; box-shadow: none; }
+      .sheet-input, .sheet-line-input, .sheet-textarea { border-bottom-color: #999 !important; }
+    }
+    .faq-grid details { margin-bottom:10px; }
+    @media (max-width: 860px){ .sheet-grid{ grid-template-columns:1fr; } .emergency-fab{ right:12px; bottom:12px; padding:10px 14px; } }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--sage-light); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--bg-stone); }
+    .btn-sm { padding: 8px 15px; font-size: 0.82rem; }
+
+    /* Secciones */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 110px;
+    }
+    [id] { scroll-margin-top: 110px; }
+    .section-head {
+      max-width: 740px;
+      margin-bottom: 42px;
+    }
+    .section-head.centered {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .section-head h2 {
+      font-size: clamp(2rem, 3.8vw, 2.85rem);
+      margin-bottom: 14px;
+    }
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 1.04rem;
+    }
+
+    /* Historia */
+    .story-prose p {
+      margin-bottom: 20px;
+      font-size: 1.04rem;
+      color: #252930;
+    }
+    .timeline-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 34px 0 10px;
+    }
+    .t-pill {
+      background: var(--bg-stone);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .t-pill strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--sage);
+      margin-bottom: 4px;
+    }
+    .t-pill span {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      display: block;
+    }
+    .dedication-card {
+      margin-top: 34px;
+      background: linear-gradient(to right, var(--bronze-soft), #FCF9F4);
+      border: 1px solid var(--border-strong);
+      border-left: 5px solid var(--bronze);
+      border-radius: var(--radius);
+      padding: 38px 42px;
+      box-shadow: var(--shadow-sm);
+    }
+    .dedication-card .ded-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--bronze);
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .dedication-card h3 {
+      font-size: 2.05rem;
+      margin-bottom: 18px;
+      color: var(--ink);
+    }
+    .dedication-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.34rem;
+      line-height: 1.66;
+      color: #23262B;
+      margin-bottom: 16px;
+    }
+    .dedication-card p:last-child {
+      margin-bottom: 0;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--sage);
+    }
+
+    /* Pestañas */
+    .tabs-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-muted);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .tab-btn:hover { background: var(--bg-stone); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Tarjetas y Rejillas */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 12px;
+    }
+    .card h4 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+    .card p, .card li {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+    .card ul {
+      padding-left: 18px;
+      margin-top: 10px;
+    }
+    .card li { margin-bottom: 8px; }
+
+    /* Semáforo neurológico */
+    .semaphore-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .sem-box {
+      border-radius: 14px;
+      padding: 22px;
+      border: 1px solid;
+    }
+    .sem-red { background: var(--alert-red-bg); border-color: #E7C2C2; }
+    .sem-red h4 { color: var(--alert-red); }
+    .sem-amber { background: var(--alert-amber-bg); border-color: #E8D3B3; }
+    .sem-amber h4 { color: var(--alert-amber); }
+    .sem-green { background: var(--alert-green-bg); border-color: #C3D6CB; }
+    .sem-green h4 { color: var(--alert-green); }
+
+    /* Checklists */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin-top: 14px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-paper);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .checklist li:hover { background: var(--bg-stone); }
+    .checklist input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--sage);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .checklist li.checked span {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    /* Tabla farmacológica */
+    .med-controls {
+      display: grid;
+      grid-template-columns: 0.8fr 1.3fr 1fr 1.4fr auto;
+      gap: 10px;
+      margin: 18px 0;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(42, 64, 54, 0.12);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--bg-stone);
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .del-row {
+      background: none;
+      border: none;
+      color: var(--alert-red);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Acordeón de preguntas difíciles */
+    details.faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
+    }
+    details.faq-item summary {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.36rem;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.2rem;
+      color: var(--bronze);
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin-top: 12px;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Cartas */
+    .letter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+    .letter-tag {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--bronze);
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Espacio de Desahogo */
+    .vent-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: linear-gradient(to right, #EEF3EF, #FCFAF6);
+      border: 1px solid #D5E0D8;
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+    .vent-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+    .vent-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 0 4px rgba(42, 64, 54, 0.16);
+      display: inline-block;
+    }
+    .gentle-note {
+      font-size: 0.86rem;
+      color: var(--sage);
+      background: var(--sage-soft);
+      border: 1px solid #C8D9CF;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+    }
+    .vent-guidelines {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-bottom: 18px;
+      padding: 0;
+      list-style: none;
+    }
+    .vent-guidelines li {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      padding-left: 14px;
+      position: relative;
+    }
+    .vent-guidelines li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: var(--sage);
+      font-weight: 700;
+    }
+    .vent-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+    .vent-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .char-count {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-left: auto;
+    }
+    .char-count.near-limit { color: var(--alert-amber); }
+    .char-count.at-limit { color: var(--alert-red); }
+    .vent-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .privacy-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .privacy-toggle input { accent-color: var(--sage); width: 15px; height: 15px; cursor: pointer; }
+    .vent-wall {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 26px;
+    }
+    .vent-note {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 3px solid #8FA69A;
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .vent-note-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .vent-mood {
+      display: inline-block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .vent-time {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .vent-note.is-reply { margin-left: 22px; background: #F8F6F1; }
+    .vent-note p {
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: #2A2F36;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+    }
+    .vent-note-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+    .vent-actions-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .vent-support, .vent-reply-btn, .vent-report-btn {
+      background: none;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .vent-support:hover, .vent-reply-btn:hover, .vent-report-btn:hover { background: var(--bg-stone); color: var(--ink); }
+    .vent-report-btn:hover { color: #8F2D2D; border-color: #E3CACA; background:#FDF7F7; }
+    .vent-support.supported {
+      background: var(--sage-soft);
+      border-color: #B9CCBF;
+      color: var(--sage);
+    }
+    .vent-reply-box { margin-top: 12px; padding: 14px; border: 1px solid #E5DED1; border-radius: 10px; background:#fff; }
+    .vent-reply-box textarea { min-height: 90px; margin-top: 8px; width:100%; }
+    .vent-reply-meta { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+    .vent-reply-meta input { flex:1; min-width:160px; padding:10px 12px; border:1px solid var(--border-strong); border-radius:10px; font:inherit; background:#fff; }
+    .vent-status { font-size:0.84rem; color:var(--ink-muted); margin-top:10px; }
+    .vent-status.ok { color: #2A5A3A; }
+    .vent-status.err { color: var(--alert-red); }
+    .reply-count { font-size:0.76rem; color:var(--ink-muted); }
+    .vent-support:focus-visible, .tab-btn:focus-visible, .btn:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 2px;
+    }
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    select:focus {
+      outline: none;
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(42, 64, 54, 0.12);
+    }
+    .vent-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      background: #FCFAF6;
+    }
+
+    /* Pie de página */
+    footer.site-footer {
+      background: var(--bg-stone);
+      padding: 54px 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .legal-notice {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-3, .semaphore-grid, .footer-grid, .vent-form-grid, .timeline-pills {
+        grid-template-columns: 1fr;
+      }
+      .med-controls { grid-template-columns: 1fr; }
+      .vent-banner { padding: 20px; }
+      .dedication-card { padding: 26px 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    @media print {
+      header.site-header, .hero, #empieza-aqui, #que-hacer, #entender, #historia, #cartas, #desahogo, #recursos, footer, .tabs-bar, .no-print, .reading-progress, .toast-msg {
+        display: none !important;
+      }
+      html.text-large { font-size: 11pt; }
+      #guia { padding: 0; border: none; }
+      .tab-panel { display: block !important; margin-bottom: 24px; }
+      body { background: #FFFFFF; font-size: 11.5pt; }
+      .card { box-shadow: none; border: 1px solid #CCCCCC; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <div class="toast-msg" id="toast-msg" role="status" aria-live="polite"></div>
+  <button type="button" class="emergency-fab no-print" onclick="openUrgencyModal()" aria-haspopup="dialog" aria-controls="urgency-modal" aria-label="Abrir señales de alarma y urgencias">🆘 Urgencias / Señales</button>
+
+    <div class="modal-overlay no-print" id="urgency-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="urgency-modal-title" tabindex="-1">
+      <button type="button" class="modal-close" onclick="closeUrgencyModal()" aria-label="Cerrar ventana">×</button>
+      <span class="modal-kicker">Urgencias / cuándo pedir ayuda ya</span>
+      <h3 id="urgency-modal-title">Señales de alarma: no esperes a la próxima cita</h3>
+      <div class="modal-grid">
+        <div>
+          <ul>
+            <li><strong>Llama al <a href="tel:112" style="color:inherit; text-decoration:underline;">112</a> / acude a urgencias</strong> por convulsión, pérdida de conciencia, dificultad brusca para hablar, debilidad nueva en una parte del cuerpo o desorientación súbita.</li>
+            <li><strong>Urgente también</strong> si hay dolor de cabeza intenso que empeora, vómitos persistentes, fiebre alta o empeoramiento neurológico rápido.</li>
+            <li><strong>Si está en quimioterapia</strong> y aparece fiebre (especialmente ≥ 38 °C) o mal estado general, sigue el protocolo de oncología / urgencias indicado.</li>
+          </ul>
+        </div>
+        <div>
+          <ul>
+            <li><strong>Contacta con el equipo médico</strong> ante somnolencia progresiva, caída, confusión nueva, dificultad para tragar, estreñimiento importante o vómitos que impiden tomar medicación.</li>
+            <li><strong>AECC 24h (<a href="tel:900100036" style="color:inherit; text-decoration:underline;">900 100 036</a>):</strong> orientación y apoyo psicosocial para paciente y familia.</li>
+            <li><strong><a href="tel:024" style="color:inherit; text-decoration:underline;">024</a>:</strong> atención a la conducta suicida, 24h, si hay desesperanza intensa o pensamientos de hacerse daño.</li>
+          </ul>
+          <p class="modal-note">Si dudas si es urgente, es mejor consultar. Lleva siempre la lista de medicación actual.</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <a class="btn btn-primary btn-sm" href="tel:112">Llamar 112</a>
+        <a class="btn btn-secondary btn-sm" href="tel:024">Llamar 024</a>
+        <a class="btn btn-secondary btn-sm" href="tel:900100036">AECC 900 100 036</a>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeUrgencyModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio">
+        <span class="brand-title">Acompañar en el glioblastoma</span>
+        <span class="brand-sub">Guía práctica para familias y cuidadores</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#entender">Comprender</a>
+        <a href="#que-hacer">Qué hacer ahora</a>
+        <a href="#guia">Guía práctica</a>
+        <a href="#guia" onclick="openTabById('tab-espana', 3, 'recursos'); return false;">Recursos</a>
+        <a href="#historia">Historia</a>
+        <a href="#desahogo" class="nav-cta">Espacio de Desahogo</a>
+        <button type="button" class="text-toggle" id="text-toggle" aria-pressed="false" onclick="toggleTextSize()" title="Aumentar o reducir el tamaño del texto" aria-label="Aumentar o reducir el tamaño del texto">A+</button>
+      </nav>
+      <div class="header-search">
+        <div class="page-search no-print" id="page-search" role="search" aria-label="Buscar en esta página">
+          <button type="button" class="search-toggle-btn" id="search-toggle-btn" aria-label="Buscar en la página" aria-expanded="false" aria-controls="page-search-panel" onclick="togglePageSearch()">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16.2 16.2 21 21"></path></svg>
+          </button>
+          <div class="page-search-panel" id="page-search-panel">
+            <label for="page-search-input" class="visually-hidden">Buscar en esta página</label>
+            <div class="page-search-row">
+              <div class="search-input-wrap">
+                <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16.2 16.2 21 21"></path></svg>
+                <input id="page-search-input" type="search" placeholder="Buscar en la página..." autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault(); runPageSearch();} if(event.key==='Escape'){closePageSearch();}" />
+              </div>
+              <button type="button" class="search-btn" onclick="runPageSearch()" aria-label="Buscar" title="Buscar">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16.2 16.2 21 21"></path></svg>
+              </button>
+            </div>
+            <div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;">
+              <p class="page-search-status" id="page-search-status" aria-live="polite" style="margin:8px 0 0;"></p>
+              <button type="button" class="search-clear" onclick="clearPageSearch()" style="margin-top:6px;">Limpiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- PORTADA -->
+    <div id="contenido-principal"></div>
+    <section class="hero">
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-glow a"></div>
+        <div class="hero-glow b"></div>
+        <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heroLine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2A4036" stop-opacity="0" />
+              <stop offset="50%" stop-color="#2A4036" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#2A4036" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="#2A4036" stroke-width="1.2">
+            <path d="M-20 360 C 180 280, 320 430, 520 340 S 860 220, 1220 300" stroke-opacity="0.12" />
+            <path d="M-20 410 C 220 340, 360 470, 560 390 S 900 280, 1220 350" stroke-opacity="0.09" />
+          </g>
+          <g fill="#2A4036">
+            <circle cx="180" cy="120" r="2.5" fill-opacity="0.18" />
+            <circle cx="260" cy="160" r="1.8" fill-opacity="0.14" />
+            <circle cx="980" cy="110" r="2.5" fill-opacity="0.16" />
+            <circle cx="1060" cy="170" r="1.8" fill-opacity="0.12" />
+            <circle cx="600" cy="86" r="2.2" fill-opacity="0.10" />
+          </g>
+          <g stroke="#9A7448" stroke-width="1" fill="none" stroke-opacity="0.18">
+            <circle cx="108" cy="150" r="46" />
+            <circle cx="108" cy="150" r="7" fill="#9A7448" fill-opacity="0.08" />
+            <path d="M1030 330c30-30 70-30 100 0-30 30-70 30-100 0Z" />
+            <path d="M1080 300v60" stroke-opacity="0.12" />
+          </g>
+        </svg>
+      </div>
+      <div class="container">
+        <span class="eyebrow">Guía práctica y humana · España</span>
+        <h1>Ayuda clara para acompañar a una persona con glioblastoma.</h1>
+        <p class="lead">
+          Esta página reúne información práctica para el día a día: qué hacer en cada momento, qué observar, cómo organizar la medicación, cómo cuidar en casa y a qué recursos acudir en España. Nace de una experiencia real de cuidado y está pensada para familias y personas cuidadoras.
+        </p>
+        <div class="hero-actions">
+          <a href="#entender" class="btn btn-primary">Comprender el glioblastoma</a>
+          <a href="#que-hacer" class="btn btn-secondary">Qué hacer ahora</a>
+          <a href="#guia" class="btn btn-secondary">Abrir guía práctica</a>
+          <a href="#desahogo" class="btn btn-secondary">Espacio para desahogarte</a>
+        </div>
+        <div class="quick-help" aria-label="Accesos rápidos de ayuda">
+          <span><strong>Urgencias:</strong> 112</span>
+          <span><strong>AECC 24h:</strong> 900 100 036</span>
+          <span><strong>Apoyo emocional 24h:</strong> 024</span>
+        </div>
+        <p style="margin-top:16px; font-size:0.82rem; color:var(--ink-muted);">Información orientativa. No sustituye la valoración de tu equipo médico. Última actualización: 16 de diciembre de 2026.</p>
+      </div>
+    </section>
+
+    <!-- EMPIEZA AQUÍ -->
+    <section id="empieza-aqui" style="padding-top: 56px; padding-bottom: 56px; background: #F7F4EE;">
+      <div class="container">
+        <div class="section-head centered" style="margin-bottom: 28px;">
+          <span class="eyebrow">Empieza por aquí</span>
+          <h2>¿Qué necesitas ahora mismo?</h2>
+          <p>Si te sientes desbordado/a, elige el camino que más se parece a tu situación. No hace falta leerlo todo de una vez.</p>
+        </div>
+        <div class="grid-3 start-grid">
+          <a class="start-card" href="#que-hacer">
+            <div class="start-icon" aria-hidden="true">1</div>
+            <h3>Acaban de dar el diagnóstico</h3>
+            <p>Primeros pasos, qué pedir, qué guardar y cómo organizar la información sin saturarte.</p>
+            <span class="go">Ver primeros pasos →</span>
+          </a>
+          <a class="start-card" href="#guia" onclick="openTabById('tab-cuidado', 4, 'guia');">
+            <div class="start-icon" aria-hidden="true">2</div>
+            <h3>Estoy cuidando en casa</h3>
+            <p>Medicación, síntomas a vigilar, cuidados diarios, seguridad, alimentación y descanso.</p>
+            <span class="go">Ir a cuidados prácticos →</span>
+          </a>
+          <a class="start-card" href="#desahogo">
+            <div class="start-icon" aria-hidden="true">3</div>
+            <h3>Necesito apoyo o desahogarme</h3>
+            <p>Un espacio privado para escribir lo que sientes y recursos de ayuda emocional en España.</p>
+            <span class="go">Ir al espacio de desahogo →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUÉ HACER AHORA -->
+    <section id="entender" style="background: #F6F3ED;">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Información clara para familias</span>
+          <h2>Comprender el glioblastoma, paso a paso</h2>
+          <p>Información general y práctica para orientarte. Cada caso es distinto: usa esta guía para entender mejor y preparar preguntas para el equipo médico.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="letter-tag">Lo básico</span>
+            <h3>¿Qué es el glioblastoma?</h3>
+            <p>El glioblastoma es un tumor cerebral de alto grado que nace de células gliales. Puede crecer rápido y afectar funciones como el lenguaje, la memoria, la movilidad, la visión o el estado de ánimo, dependiendo de la zona del cerebro donde esté.</p>
+            <ul>
+              <li><strong>No hay dos casos iguales:</strong> los síntomas y la evolución dependen de la localización, el tamaño, el edema y la respuesta al tratamiento.</li>
+              <li><strong>Puede afectar a la persona y a la familia:</strong> no solo por lo físico, también por cambios cognitivos, emocionales y de rutina.</li>
+              <li><strong>El objetivo del tratamiento:</strong> suele combinar controlar el tumor, aliviar los síntomas y preservar la calidad de vida.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="letter-tag">Síntomas y cambios frecuentes</span>
+            <h3>Qué se puede notar en el día a día</h3>
+            <p>Algunos síntomas aparecen por el tumor, otros por la cirugía, la inflamación (edema) o los tratamientos (corticoides, antiepilépticos, quimio/radioterapia).</p>
+            <ul>
+              <li><strong>Neurológicos:</strong> dolor de cabeza, crisis epilépticas, debilidad en un lado, desequilibrio, alteraciones visuales.</li>
+              <li><strong>Cognitivos:</strong> lentitud, despistes, dificultad para encontrar palabras, problemas de atención o planificación.</li>
+              <li><strong>Emocionales/conductuales:</strong> irritabilidad, apatía, ansiedad, labilidad emocional, cambios de carácter.</li>
+              <li><strong>Físicos generales:</strong> fatiga intensa, somnolencia, náuseas, falta de apetito, cambios de sueño.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 24px;">
+          <span class="letter-tag">Tratamientos habituales (orientativo)</span>
+          <h3>Opciones que el equipo puede valorar</h3>
+          <p style="margin-bottom: 14px;">El plan se individualiza. No todas las personas reciben lo mismo ni en el mismo orden. Pregunta siempre cuál es el objetivo de cada paso.</p>
+          <div class="grid-3">
+            <div>
+              <h4>Cirugía</h4>
+              <p>Busca obtener diagnóstico (biopsia) y/o reducir la mayor cantidad posible de tumor cuando es seguro. El informe quirúrgico indica el grado de resección.</p>
+            </div>
+            <div>
+              <h4>Radioterapia y quimioterapia</h4>
+              <p>Con frecuencia se usan tras la cirugía según el caso. La temozolomida es una quimioterapia habitual en glioblastoma. El equipo ajusta según el estado general y el perfil del tumor.</p>
+            </div>
+            <div>
+              <h4>Tratamiento de soporte</h4>
+              <p>Corticoides para edema (ej. dexametasona), antiepilépticos si hay crisis, antieméticos, analgesia, fisioterapia, logopedia y cuidados paliativos desde fases tempranas si ayudan.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 24px;">
+          <div class="card">
+            <span class="letter-tag">Qué observar entre revisiones</span>
+            <h3>Registro útil para las citas (especialmente si hay controles mensuales)</h3>
+            <ul class="checklist" id="list-observacion">
+              <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>Cambios en fuerza, equilibrio, habla o comprensión.</span></li>
+              <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>Crisis, ausencias, movimientos anormales o episodios de confusión.</span></li>
+              <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>Dolor de cabeza: hora, intensidad, qué lo alivia y si aparece al despertar.</span></li>
+              <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>Somnolencia, ánimo, irritabilidad o cambios de conducta.</span></li>
+              <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>Tomas de medicación (olvidos, vómitos, dificultad para tragar).</span></li>
+              <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>Caídas, estreñimiento o heces duras, fiebre, apetito e hidratación.</span></li>
+            </ul>
+            <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:10px;">Consejo práctico: lleva un cuaderno o nota en el móvil con fecha y hora. En consulta, eso vale oro.</p>
+          </div>
+
+          <div class="card">
+            <span class="letter-tag">Glosario rápido</span>
+            <h3>Términos que escucharás</h3>
+            <ul>
+              <li><strong>Edema:</strong> inflamación/hinchazón alrededor del tumor; puede causar síntomas y suele tratarse con corticoides.</li>
+              <li><strong>Resección:</strong> parte del tumor retirada en cirugía (total/parcial/biopsia según el caso).</li>
+              <li><strong>MGMT / IDH:</strong> marcadores moleculares del tumor que orientan pronóstico y opciones terapéuticas.</li>
+              <li><strong>Temozolomida:</strong> quimioterapia oral frecuente en glioblastoma.</li>
+              <li><strong>Dexametasona:</strong> corticoide usado para reducir edema; no se cambia sin indicación médica.</li>
+              <li><strong>ESAD/Paliativos:</strong> equipos de apoyo domiciliario para control de síntomas y soporte a familia (pueden activarse pronto).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUÍA Y CUADERNO CLÍNICO -->
+    <section id="que-hacer">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Primeros pasos</span>
+          <h2>Qué hacer ahora</h2>
+          <p>Cuando todo va rápido, ayuda tener un orden simple. Esta guía no reemplaza las indicaciones médicas, pero te da un mapa claro para los primeros días y para los momentos difíciles.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="letter-tag">Si acabáis de recibir el diagnóstico</span>
+            <h3>Primeras 72 horas</h3>
+            <ul>
+              <li><strong>Pide por escrito</strong> el informe diagnóstico y, cuando exista, el informe de anatomía patológica.</li>
+              <li><strong>Solicita las imágenes</strong> (RM/TC) en CD o acceso digital y guarda todo en una carpeta única.</li>
+              <li><strong>Confirma la medicación actual</strong> (nombre, dosis, horario) y quién es el contacto médico de referencia.</li>
+              <li><strong>Anota 3–5 preguntas</strong> para la próxima consulta. No hace falta resolverlo todo hoy.</li>
+              <li><strong>Designa un portavoz familiar</strong> para centralizar información y evitar desgaste.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="letter-tag">Después de una cirugía o alta</span>
+            <h3>Organizar la casa</h3>
+            <ul>
+              <li><strong>Revisa la pauta nueva</strong> antes de salir del hospital: qué se mantiene, qué cambia y qué se retira.</li>
+              <li><strong>Prepara una hoja visible</strong> con horarios de medicación y signos a vigilar.</li>
+              <li><strong>Adapta lo básico</strong>: cama/cómo descansar, baño seguro, agua a mano, comidas fáciles.</li>
+              <li><strong>Pide cita de seguimiento</strong> y deja claro a dónde llamar ante dudas o empeoramiento.</li>
+              <li><strong>Activa apoyo</strong> (familia, trabajo social, AECC, atención primaria) cuanto antes.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="letter-tag">Si algo empeora</span>
+            <h3>Actuar con calma</h3>
+            <ul>
+              <li><strong>Observa y anota</strong>: qué cambió, cuándo empezó y si coincide con una toma o falta de medicación.</li>
+              <li><strong>No modifiques corticoides/antiepilépticos</strong> por tu cuenta salvo indicación médica previa.</li>
+              <li><strong>Llama al contacto médico</strong> si el cambio es progresivo o preocupante pero estable.</li>
+              <li><strong>Acude a urgencias/112</strong> si hay signos de alarma. Puedes verlos en el botón <strong>“Urgencias / Señales”</strong>.</li>
+              <li><strong>Lleva la carpeta</strong> con medicación, informes y DNI/tarjeta sanitaria.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COMPRENDER EL GLIOBLASTOMA -->
+    <section id="guia">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Herramientas para el día a día</span>
+          <h2>Guía práctica de acompañamiento</h2>
+          <p>Herramientas claras para organizar la información clínica, preparar consultas, cuidar en casa y saber qué hacer ante cambios importantes. Puedes usarla desde el móvil, guardar un resumen o imprimirla.</p>
+        </div>
+
+        <div class="tabs-bar no-print" role="tablist" aria-label="Secciones de la guía práctica">
+          <button type="button" class="tab-btn active" id="btn-tab-etapas" role="tab" aria-selected="true" aria-controls="tab-etapas" tabindex="0" onclick="openTab(event, 'tab-etapas')">1. Arquitectura del Proceso y Cuidado en Casa</button>
+          <button type="button" class="tab-btn" id="btn-tab-cuaderno" role="tab" aria-selected="false" aria-controls="tab-cuaderno" tabindex="-1" onclick="openTab(event, 'tab-cuaderno')">2. Cuaderno Farmacológico y Consulta</button>
+          <button type="button" class="tab-btn" id="btn-tab-preguntas" role="tab" aria-selected="false" aria-controls="tab-preguntas" tabindex="-1" onclick="openTab(event, 'tab-preguntas')">3. Biología Molecular, Segunda Opinión y Preguntas Difíciles</button>
+          <button type="button" class="tab-btn" id="btn-tab-espana" role="tab" aria-selected="false" aria-controls="tab-espana" tabindex="-1" onclick="openTab(event, 'tab-espana')">4. Recursos Verificados y Derechos en España</button>
+          <button type="button" class="tab-btn" id="btn-tab-cuidado" role="tab" aria-selected="false" aria-controls="tab-cuidado" tabindex="-1" onclick="openTab(event, 'tab-cuidado')">5. Cuidado Diario Práctico (desde la experiencia)</button>
+        </div>
+
+        <!-- TAB 1: ARQUITECTURA DEL PROCESO Y CUIDADO EN CASA -->
+        <div id="tab-etapas" class="tab-panel active">
+          <div class="grid-3">
+            <div class="card">
+              <span class="letter-tag">Fase I</span>
+              <h3>Impacto diagnóstico y neuroimagen</h3>
+              <p>Las primeras jornadas exigen convertir la incertidumbre en documentación ordenada:</p>
+              <ul>
+                <li>Solicitar siempre copia impresa y archivo digital (CD/enlace DICOM) de la resonancia magnética y el informe de anatomía patológica.</li>
+                <li>Designar a un único interlocutor familiar para centralizar citas, informes y comunicaciones con el equipo médico.</li>
+                <li>Verificar por escrito los horarios exactos de corticoides y antiepilépticos desde el primer día.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <span class="letter-tag">Fase II</span>
+              <h3>Cirugía y protocolo adyuvante</h3>
+              <p>Tras la resección quirúrgica y durante los ciclos de radioterapia y quimioterapia (habitualmente temozolomida):</p>
+              <ul>
+                <li>Registrar con fecha y hora cualquier variación neurológica (somnolencia, cefalea matutina, pérdida de fuerza o dificultad expresiva).</li>
+                <li>No modificar ni suspender jamás la pauta de dexametasona por iniciativa propia, aunque exista mejoría aparente.</li>
+                <li>Consultar con enfermería oncológica la prevención del estreñimiento (heces duras por medicación) y el cuidado cutáneo.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <span class="letter-tag">Fase III</span>
+              <h3>Confort domiciliario</h3>
+              <p>Cuando la prioridad asistencial pasa a ser el control sintomático, el descanso y la calidad de vida en casa:</p>
+              <ul>
+                <li>Adecuar el dormitorio con criterio ergonómico pero cálido, evitando transformar el hogar en un espacio hospitalario frío.</li>
+                <li>Priorizar tomas fraccionadas, texturas seguras frente a la disfagia e hidratación frecuente sin forzar.</li>
+                <li>Solicitar la derivación temprana a los Equipos de Soporte de Atención Domiciliaria (ESAD).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 24px;">
+            <h3>Claves psicológicas y comunicativas para sostener sin desgaste</h3>
+            <div class="grid-2" style="margin-top: 14px;">
+              <div>
+                <h4>Comunicación lúcida y respetuosa</h4>
+                <ul>
+                  <li><strong>Validación emocional sin artificios:</strong> Permitir que exprese cansancio, temor o silencio sin imponer un optimismo forzado.</li>
+                  <li><strong>Cadencia pausada:</strong> Ante lentitud cognitiva o dificultad para evocar palabras, dar margen temporal sin completar sus frases con impaciencia.</li>
+                  <li><strong>Reorientación suave:</strong> Si aparecen despistes temporales o espaciales, acompañar con naturalidad en lugar de corregir el dato de forma brusca.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Preservación de quien cuida</h4>
+                <ul>
+                  <li><strong>Turnos reales de descanso:</strong> Sostener meses de revisiones e ingresos requiere relevos programados; delegar gestiones concretas en el entorno.</li>
+                  <li><strong>Carpeta única portátil:</strong> Llevar siempre en un mismo archivador el último informe de alta, alergias y la tabla farmacológica vigente.</li>
+                  <li><strong>Soporte especializado:</strong> Acudir a la atención psicooncológica gratuita de la AECC o del sistema público es una decisión inteligente de cuidado.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="semaphore-grid">
+            <div class="sem-box sem-green">
+              <h4>Estabilidad y rutina habitual</h4>
+              <p>Fatiga moderada acorde al tratamiento, descanso nocturno reparador, tolerancia oral conservada y cumplimiento horario de la medicación.</p>
+            </div>
+            <div class="sem-box sem-amber">
+              <h4>Consultar con el equipo médico</h4>
+              <p>Somnolencia diurna progresiva, cefalea persistente que no cede con analgesia pautada, estreñimiento pertinaz o dificultad nueva al tragar.</p>
+            </div>
+            <div class="sem-box sem-red">
+              <h4>Acudir a Urgencias (Signos de alarma)</h4>
+              <p>Crisis convulsivas focales o generalizadas, déficit motor o afásico agudo, fiebre neutropénica (≥ 38 °C en quimioterapia) o signos de edema cerebral agudo (vómitos en escopetazo, obnubilación súbita).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CUADERNO FARMACOLÓGICO Y CONSULTA -->
+        <div id="tab-cuaderno" class="tab-panel">
+          <div class="card" style="margin-bottom: 24px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <div>
+                <h3>Hoja de Registro Farmacológico y Cambios tras cada Ingreso</h3>
+                <p>Control estructurado para evitar errores tras altas hospitalarias y modificaciones frecuentes de pauta.</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="downloadNotebookTxt()">Descargar resumen (.txt)</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">Imprimir Cuaderno</button>
+              </div>
+            </div>
+            <div class="data-actions no-print">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="exportCareData()">Exportar mis datos (JSON)</button>
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                Importar datos (JSON)
+                <input type="file" id="import-data-file" accept="application/json,.json" style="display:none" onchange="importCareData(event)" />
+              </label>
+            </div>
+            <p class="mini-note no-print">Tus datos se guardan solo en este navegador/dispositivo. Exporta una copia si cambias de móvil o quieres tener respaldo.</p>
+
+            <div class="med-controls no-print">
+              <input type="text" id="med-time" placeholder="Hora (ej. 08:00)" />
+              <input type="text" id="med-name" placeholder="Medicamento (ej. Dexametasona 4 mg)" />
+              <input type="text" id="med-dose" placeholder="Pauta / Dosis actual" />
+              <input type="text" id="med-note" placeholder="Cambio respecto al ingreso anterior" />
+              <button type="button" class="btn btn-primary btn-sm" onclick="addMedRow()">Añadir</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Hora</th>
+                    <th>Medicamento</th>
+                    <th>Dosis actual</th>
+                    <th>Cambio / Observaciones</th>
+                    <th class="no-print">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="med-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Preguntas clave para Oncología y Neurocirugía</h3>
+              <p>Marca las cuestiones que quieras llevar preparadas a la próxima consulta:</p>
+              <ul class="checklist" id="list-questions">
+                <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>¿Cuál es el objetivo clínico concreto de esta fase y qué criterios de respuesta o estabilidad vamos a evaluar?</span></li>
+                <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>¿Qué efectos adversos son previsibles esta semana y qué signos obligan a contactar antes de la cita programada?</span></li>
+                <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>¿Cómo debemos pautar el descenso de corticoides y vigilar posibles alteraciones glucémicas o del sueño?</span></li>
+                <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>¿Existe algún ensayo clínico abierto o comité multidisciplinar que pueda valorar nuestro perfil molecular?</span></li>
+                <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>¿En qué momento conviene activar el seguimiento conjunto con Cuidados Paliativos Domiciliarios?</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>La «Mochila de Urgencias» siempre lista</h3>
+              <p>Verificación rápida para salir de casa sin angustia ante un traslado imprevisto:</p>
+              <ul class="checklist" id="list-bag">
+                <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>Último informe de alta hospitalaria, hoja impresa de medicación vigente y registro de alergias.</span></li>
+                <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>DNI, tarjeta sanitaria y listado con teléfonos de dos familiares de referencia.</span></li>
+                <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>Gafas, audífonos o prótesis dental en funda rígida debidamente identificada con su nombre.</span></li>
+                <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>Ropa cómoda con apertura frontal y calzado cerrado antideslizante.</span></li>
+                <li onclick="toggleCheck(this, event)"><input type="checkbox" /><span>Cargador de móvil con cable largo, botella pequeña de agua y bálsamo labial.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:24px;">
+            <h3>Ficha rápida para urgencias (imprimible)</h3>
+            <p>Rellénala y guárdala (se guarda en este dispositivo). En una urgencia, llevar esto junto con el último informe de alta ahorra tiempo y nervios.</p>
+            <div class="print-sheet" id="urgency-sheet">
+              <h4>Ficha rápida de urgencias / consulta</h4>
+              <p class="sheet-sub">Llevar con DNI/tarjeta sanitaria, último informe de alta y lista de medicación vigente.</p>
+              <div class="sheet-grid">
+                <div class="sheet-field"><strong>Nombre y apellidos</strong><input class="sheet-input us-field" id="us-name" data-key="name" placeholder=" " /></div>
+                <div class="sheet-field"><strong>Fecha de nacimiento / edad</strong><input class="sheet-input us-field" id="us-dob" data-key="dob" placeholder=" " /></div>
+                <div class="sheet-field"><strong>Diagnóstico</strong><input class="sheet-input us-field" id="us-dx" data-key="dx" value="Glioblastoma" /></div>
+                <div class="sheet-field"><strong>Hospital / equipo de referencia</strong><input class="sheet-input us-field" id="us-hospital" data-key="hospital" placeholder="Hospital, oncología/neurocirugía..." /></div>
+                <div class="sheet-field"><strong>Alergias</strong><input class="sheet-input us-field" id="us-allergies" data-key="allergies" placeholder="Ninguna conocida / indicar..." /></div>
+                <div class="sheet-field"><strong>Anticoagulantes u otros fármacos críticos</strong><input class="sheet-input us-field" id="us-critical" data-key="critical" placeholder="Ej. anticoagulante, corticoide, antiepiléptico..." /></div>
+                <div class="sheet-field"><strong>Contacto familiar 1 (nombre y teléfono)</strong><input class="sheet-input us-field" id="us-contact1" data-key="contact1" placeholder=" " /></div>
+                <div class="sheet-field"><strong>Contacto familiar 2 (nombre y teléfono)</strong><input class="sheet-input us-field" id="us-contact2" data-key="contact2" placeholder=" " /></div>
+                <div class="sheet-field"><strong>Teléfono del hospital / equipo</strong><input class="sheet-input us-field" id="us-hphone" data-key="hphone" placeholder=" " /></div>
+                <div class="sheet-field"><strong>Mutua/seguro / N.º tarjeta sanitaria</strong><input class="sheet-input us-field" id="us-insurance" data-key="insurance" placeholder=" " /></div>
+                <div class="sheet-field full"><strong>Situación basal (cómo está normalmente)</strong><input class="sheet-input us-field" id="us-baseline" data-key="baseline" placeholder="Ej. camina con ayuda, habla con lentitud, duerme mucho por la tarde..." /></div>
+              </div>
+
+              <div class="sheet-block">
+                <div class="label">Medicación actual (nombre, dosis, hora)</div>
+                <textarea class="sheet-textarea us-field" id="us-meds" data-key="meds" placeholder="Ej. Dexametasona 4 mg - 08:00&#10;Levetiracetam 500 mg - 08:00 y 20:00&#10;..."></textarea>
+              </div>
+
+              <div class="sheet-block">
+                <div class="label">Qué ha cambiado / motivo de consulta o urgencia</div>
+                <div class="sheet-grid" style="margin-top:0; gap:8px 14px;">
+                  <div class="sheet-field"><strong>Hora de inicio del cambio</strong><input class="sheet-input us-field" id="us-onset" data-key="onset" placeholder=" " /></div>
+                  <div class="sheet-field"><strong>Última toma de medicación</strong><input class="sheet-input us-field" id="us-lastmed" data-key="lastmed" placeholder=" " /></div>
+                </div>
+                <div class="sheet-checks" aria-label="Motivos rápidos">
+                  <label><input type="checkbox" class="us-check" data-key="chk_seizure" /> Convulsión</label>
+                  <label><input type="checkbox" class="us-check" data-key="chk_weakness" /> Debilidad nueva / habla rara</label>
+                  <label><input type="checkbox" class="us-check" data-key="chk_confusion" /> Confusión / somnolencia</label>
+                  <label><input type="checkbox" class="us-check" data-key="chk_fever" /> Fiebre</label>
+                  <label><input type="checkbox" class="us-check" data-key="chk_vomit" /> Vómitos / no tolera medicación</label>
+                  <label><input type="checkbox" class="us-check" data-key="chk_fall" /> Caída / golpe</label>
+                  <label><input type="checkbox" class="us-check" data-key="chk_pain" /> Dolor de cabeza intenso</label>
+                  <label><input type="checkbox" class="us-check" data-key="chk_other" /> Otro</label>
+                </div>
+                <textarea class="sheet-textarea us-field" id="us-changes" data-key="changes" placeholder="Describe brevemente qué ha pasado, en qué orden y qué has observado..." style="margin-top:10px;"></textarea>
+              </div>
+
+              <div class="sheet-alert">
+                <strong>Urgente (112):</strong> convulsión, pérdida de conciencia, dificultad brusca para hablar, debilidad nueva, desorientación súbita, dolor de cabeza intenso que empeora, vómitos persistentes o empeoramiento neurológico rápido. <strong>Si está en quimioterapia y hay fiebre (≥ 38 °C)</strong>, sigue el protocolo indicado.
+              </div>
+              <div class="sheet-footer-notes">
+                <span>Llevar: DNI/tarjeta sanitaria</span>
+                <span>Último informe de alta</span>
+                <span>Lista de medicación</span>
+                <span>Pruebas recientes si las hay</span>
+              </div>
+              <p class="mini-note">Consejo: si puedes, anota la hora exacta de inicio de los síntomas. Esta ficha es orientativa y no sustituye la valoración médica.</p>
+            </div>
+            <div class="data-actions no-print" style="margin-top:12px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="fillUrgencyMedsFromNotebook()">Rellenar medicación desde el cuaderno</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="clearUrgencySheet()">Limpiar ficha</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="printUrgencySheet()">Imprimir solo esta ficha</button>
+            </div>
+          </div>
+        </div>
+        <!-- TAB 3: BIOLOGÍA MOLECULAR, SEGUNDA OPINIÓN Y PREGUNTAS DIFÍCILES -->
+        <div id="tab-preguntas" class="tab-panel">
+          <div class="card" style="margin-bottom: 24px;">
+            <h3>Biología Molecular y Guía para Segunda Opinión o Ensayos Clínicos</h3>
+            <p>Solicitar una segunda valoración en un centro de referencia es un derecho sanitario habitual y aporta rigor en la toma de decisiones. Conviene reunir previamente:</p>
+            <div class="grid-2" style="margin-top: 16px;">
+              <div>
+                <h4>Documentación clínica imprescindible</h4>
+                <ul>
+                  <li><strong>Imágenes originales (DICOM):</strong> Copia en CD o enlace descargable de la resonancia magnética preoperatoria y postoperatoria precoz (primeras 48-72 h).</li>
+                  <li><strong>Informe quirúrgico:</strong> Grado de resección alcanzado durante la intervención.</li>
+                  <li><strong>Anatomía patológica y biología molecular:</strong> Estado de metilación del promotor <strong>MGMT</strong> y estado mutacional de <strong>IDH1/IDH2</strong>, determinantes para estratificar respuesta y criterios de inclusión en ensayos.</li>
+                  <li><strong>Cronología terapéutica:</strong> Fechas exactas de cirugía, ciclos de radioterapia/quimioterapia y medicación actual.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>5 preguntas estratégicas para esa consulta</h4>
+                <ul>
+                  <li>¿Coincide con el esquema estándar propuesto o plantearía algún matiz según la localización y resección?</li>
+                  <li>Con nuestro perfil molecular (MGMT / IDH), ¿existe algún ensayo clínico activo en España al que podamos optar?</li>
+                  <li>¿Recomienda realizar una secuenciación genómica ampliada sobre el tejido ya biopsiado?</li>
+                  <li>¿Cómo se coordinaría un eventual tratamiento con nuestro hospital de referencia?</li>
+                  <li>¿Qué hallazgos clínicos o radiológicos marcarían un cambio de línea terapéutica en las próximas revisiones?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-size: 1.9rem; margin-bottom: 16px;">Preguntas difíciles abordadas con claridad</h3>
+          <details class="faq-item">
+            <summary>¿Por qué pueden cambiar su carácter, su paciencia o su forma de reaccionar?</summary>
+            <p>La localización lobar del tumor, el edema perilesional y el tratamiento con corticoides (dexametasona) pueden alterar la regulación emocional y ejecutiva, generando irritabilidad, labilidad afectiva o apatía. Comprender su origen neurobiológico y farmacológico permite acompañar sin tomarlo como un rechazo personal ni desgastar la convivencia.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo comunicarse si aparece afasia o dificultad para encontrar palabras?</summary>
+            <p>Conviene reducir el ruido ambiental, formular preguntas concretas que puedan responderse con un gesto o una palabra breve y evitar hablar sobre la persona delante de ella como si no estuviera presente. En la mayoría de los casos, la comprensión afectiva y contextual permanece mucho más intacta que la capacidad de articular el lenguaje.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué es exactamente la sedación paliativa cuando llega el momento?</summary>
+            <p>La sedación paliativa es una intervención médica indicada exclusivamente ante síntomas refractarios (disnea intensa, agitación incoercible o dolor no controlable por otras vías) mediante la disminución controlada del nivel de conciencia para evitar el sufrimiento. No busca adelantar el fallecimiento, sino garantizar el descanso y la dignidad tras consenso explícito entre el equipo médico y la familia.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo acompañar en los últimos días cuando ya apenas hay respuesta verbal?</summary>
+            <p>El oído y el tacto suelen ser los últimos sentidos en apagarse. Hablarle con voz tranquila, cuidar la hidratación de los labios, mantener una postura confortable y sostener su mano en un entorno sereno constituye la forma más profunda y respetuosa de presencia.</p>
+          </details>
+
+          <h3 style="font-size:1.5rem; margin:26px 0 14px;">Dudas prácticas que suelen aparecer</h3>
+          <details class="faq-item">
+            <summary>¿Los corticoides se pueden quitar o bajar por nuestra cuenta si “ya está mejor”?</summary>
+            <p>No. La dexametasona y otros corticoides deben ajustarse siempre según indicación médica: una bajada brusca puede empeorar el edema o provocar un cuadro de insuficiencia. Anota cómo está el sueño, el apetito, el ánimo y cualquier cambio al reducir la dosis, y llévalo a la consulta.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué hago si tiene una convulsión por primera vez?</summary>
+            <p>Protege la cabeza, aparta objetos peligrosos, no intentes sujetarlo ni meter nada en la boca, y cronometra la duración. Si es la primera crisis, dura más de lo indicado por el equipo, se repite o hay pérdida de conciencia posterior, llama al 112. Avisa después al equipo oncológico aunque parezca leve.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué puede comer si tiene poco apetito, náuseas o dificultad para tragar?</summary>
+            <p>Prioriza comidas pequeñas y frecuentes, hidratación constante y texturas blandas si tragar cuesta. No hay una dieta “anticáncer” demostrada que sustituya al tratamiento. Si hay vómitos persistentes, pérdida de peso o atragantamientos, consulta con el equipo: pueden ayudar antieméticos, nutrición o logopedia.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cuándo conviene pedir apoyo de Cuidados Paliativos?</summary>
+            <p>Cuando ayuden a controlar síntomas (dolor, disnea, confusión, vómitos) o a sostener a la familia, se pueden activar pronto, sin esperar a la última fase. Pedirlos no significa renunciar al tratamiento oncológico: es un equipo más que trabaja junto al de oncología.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo pedir discapacidad, dependencia o ayudas si estoy cuidando?</summary>
+            <p>Pide al trabajo social del hospital o a tu atención primaria una valoración de discapacidad y/o dependencia, y que te orienten sobre la ayuda a domicilio y los permisos laborales. Prepara informes, resolución de incapacidad si la hay, vida laboral y número de la Seguridad Social. Los plazos son largos: conviene empezar cuanto antes.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Es normal que yo también me sienta agotado/a, enfadado/a o aliviado/a a ratos?</summary>
+            <p>Sí. El duelo anticipatorio y el cansancio de cuidar son habituales y no significan falta de amor. Pide relevo concreto a familiares (“¿puedes venir el martes por la tarde?”), apóyate en AECC (900 100 036) o en tu médico de familia y usa el Espacio de Desahogo para escribir sin juicio. Si aparecen pensamientos de hacerte daño, llama al 024.</p>
+          </details>
+        </div>
+
+        <!-- TAB 4: RECURSOS VERIFICADOS Y DERECHOS EN ESPAÑA -->
+        <div id="tab-espana" class="tab-panel">
+          <div id="recursos"></div>
+          <div class="grid-3">
+            <div class="card">
+              <span class="letter-tag">Apoyo gratuito 24h</span>
+              <h3>AECC · Asociación Española Contra el Cáncer</h3>
+              <p>Teléfono gratuito y confidencial las 24 horas: <strong>900 100 036</strong>. Web: <a href="https://www.contraelcancer.es" target="_blank" rel="noopener noreferrer" style="color:var(--sage);">contraelcancer.es</a></p>
+              <ul>
+                <li>Atención psicooncológica especializada y gratuita para paciente y familiares.</li>
+                <li>Préstamo gratuito de material ortopédico (camas articuladas, sillas de ruedas, andadores o grúas) según disponibilidad provincial.</li>
+                <li>Orientación jurídico-laboral y ayudas sociales de emergencia.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <span class="letter-tag">Atención pública en el hogar</span>
+              <h3>Equipos de Soporte de Atención Domiciliaria (ESAD)</h3>
+              <p>Unidades públicas de medicina y enfermería de Cuidados Paliativos que acuden al domicilio.</p>
+              <ul>
+                <li><strong>Cuándo pedirlos:</strong> desde que hay síntomas difíciles de controlar, muchas dudas en casa o desgaste familiar (no hace falta esperar al final).</li>
+                <li><strong>Qué aportan:</strong> control del dolor/náuseas/insomnio/agitación, ajustes de medicación en casa y apoyo a la familia.</li>
+                <li><strong>Cómo solicitarlos:</strong> a través de Oncología, Atención Primaria o trabajo social del hospital.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <span class="letter-tag">Investigación en España</span>
+              <h3>GEINO · Neurooncología</h3>
+              <p>Grupo Español de Investigación en Neurooncología (<a href="https://www.geino.es" target="_blank" rel="noopener noreferrer" style="color:var(--sage);"><strong>geino.es</strong></a>).</p>
+              <ul>
+                <li>Directorio actualizado de ensayos clínicos activos en hospitales públicos españoles para tumores cerebrales.</li>
+                <li>Información científica rigurosa avalada por especialistas en neurooncología.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card" style="margin-top: 24px;">
+            <h3>Trámites prioritarios y derechos laborales en España</h3>
+            <div class="grid-2" style="margin-top: 12px;">
+              <div>
+                <h4>Dependencia y Discapacidad (va de urgencia oncológica)</h4>
+                <ul>
+                  <li>Acudir al <strong>Trabajador/a Social del hospital o centro de salud</strong> para tramitar simultáneamente la valoración de Dependencia y el reconocimiento de Discapacidad por vía urgente.</li>
+                  <li>Solicitar al oncólogo un informe clínico detallado donde conste el diagnóstico y la necesidad de asistencia de tercera persona.</li>
+                  <li>Guarda copias de DNI, tarjeta sanitaria, informes y empadronamiento para agilizar gestiones.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Permisos laborales y apoyo al cuidador</h4>
+                <ul>
+                  <li>Permiso retribuido de <strong>5 días</strong> por hospitalización/intervención/reposo domiciliario que requiera cuidado (familiar hasta 2.º grado, según normativa vigente).</li>
+                  <li>Valora también adaptación/reducción de jornada o excedencia por cuidado de familiar.</li>
+                  <li>Si estás agotado/a: pide relevo y apoyo (familia, trabajo social, AECC, atención primaria). Cuidarte también es parte del cuidado.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 24px; background: #FCFAF6;">
+            <h3>Fuentes fiables y actualización</h3>
+            <p style="margin-bottom:10px;">Para contrastar información médica y recursos, prioriza fuentes oficiales o sociedades científicas:</p>
+            <ul>
+              <li><a href="https://www.contraelcancer.es" target="_blank" rel="noopener noreferrer" style="color:var(--sage);">AECC (Asociación Española Contra el Cáncer)</a> — apoyo, recursos y acompañamiento.</li>
+              <li><a href="https://www.geino.es" target="_blank" rel="noopener noreferrer" style="color:var(--sage);">GEINO (Grupo Español de Investigación en Neurooncología)</a> — ensayos y recursos clínicos.</li>
+              <li><a href="https://www.sanidad.gob.es" target="_blank" rel="noopener noreferrer" style="color:var(--sage);">Ministerio de Sanidad</a> — información sanitaria y recursos del sistema público.</li>
+              <li><a href="https://www.seom.org" target="_blank" rel="noopener noreferrer" style="color:var(--sage);">SEOM (Sociedad Española de Oncología Médica)</a> — información oncológica para pacientes.</li>
+            </ul>
+            <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:10px;"><strong>Última actualización del contenido:</strong> 16 de diciembre de 2026. Esta página es orientativa y no sustituye la valoración de tu equipo médico.</p>
+          </div>
+        </div>
+<!-- TAB 5: CUIDADO DIARIO PRÁCTICO (DESDE LA EXPERIENCIA) -->
+        <div id="tab-cuidado" class="tab-panel">
+          <div class="card" style="margin-bottom: 24px; border-left: 5px solid var(--sage);">
+            <h3>Cuidado diario en casa: lo que de verdad ayuda</h3>
+            <p>
+              Esta guía reúne aprendizajes prácticos de acompañamiento en primera persona: desde abril hasta diciembre, con revisiones mensuales, cambios frecuentes de medicación y cuidados diarios en casa. No sustituye las indicaciones del equipo médico, pero sí puede ayudarte a organizar lo cotidiano cuando todo parece demasiado.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <span class="letter-tag">Organización diaria</span>
+              <h3>Rutina, medicación y orden</h3>
+              <ul>
+                <li><strong>Horarios fijos:</strong> Mantén tomas de medicación, comidas y descanso en horarios estables. La rutina da seguridad y reduce olvidos.</li>
+                <li><strong>Una sola hoja de pauta vigente:</strong> Tras cada alta o consulta, actualiza la tabla y tacha la pauta anterior. No dejes instrucciones antiguas circulando.</li>
+                <li><strong>Preparación por la noche:</strong> Deja lista la medicación, agua, toallas, ropa y lo necesario para la mañana siguiente.</li>
+                <li><strong>Registro breve diario:</strong> Anota sueño, ánimo, dolor, deposición, medicación administrada y cualquier cambio neurológico. Sirve mucho en consulta.</li>
+                <li><strong>Bolsa “siempre lista”:</strong> Documentación, medicación, cargador y muda por si hay que salir a urgencias.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <span class="letter-tag">Confort físico</span>
+              <h3>Higiene, piel y descanso</h3>
+              <ul>
+                <li><strong>Cambios posturales:</strong> Si hay encamamiento o mucha sedestación, cambia de postura cada 2–3 horas (o según indicación) para proteger la piel.</li>
+                <li><strong>Piel seca y limpia:</strong> Revisa talones, sacro y zonas de roce. Hidrata con suavidad y evita humedad prolongada.</li>
+                <li><strong>Boca y labios:</strong> La sequedad es frecuente (medicación, respiración oral). Ofrece agua a sorbos, higiene oral suave y bálsamo labial.</li>
+                <li><strong>Aseo adaptado:</strong> Aseo por partes si hay fatiga. Prioriza comodidad y dignidad: explicar lo que vas a hacer, ritmo lento, temperatura agradable.</li>
+                <li><strong>Descanso real:</strong> Reduce ruido y luz por la noche. Si hay somnolencia diurna, consulta antes de asumir que es “normal”.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <span class="letter-tag">Alimentación</span>
+              <h3>Comer, beber y tragar con seguridad</h3>
+              <ul>
+                <li><strong>Tomas pequeñas y frecuentes:</strong> Cuando el apetito baja, funcionan mejor raciones pequeñas que platos grandes.</li>
+                <li><strong>Textura segura:</strong> Si hay tos al tragar, atragantamiento o lentitud, avisa al equipo. Puede hacer falta valoración de disfagia y adaptar texturas.</li>
+                <li><strong>Postura al comer:</strong> Sentado/a, cabeza ligeramente adelantada, sin prisas. Evitar comer tumbado.</li>
+                <li><strong>Estreñimiento / heces duras:</strong> Suele deberse sobre todo a la medicación (analgésicos, especialmente opioides; algunos antieméticos; antiepilépticos; corticoides), a moverse menos o a beber/comer poco. La radioterapia o la quimioterapia también pueden influir de forma indirecta por cansancio, náuseas o cambios en la alimentación e hidratación. Puede resultar muy incómodo o doloroso al evacuar. Ayuda ofrecer agua a menudo, fruta/fibra si se tolera y la deglución es segura, moverse un poco dentro de lo posible y mantener una rutina tranquila en el baño sin forzar. <strong>No lo dejes pasar:</strong> pregunta al equipo por una pauta preventiva (laxante/emoliente) y avisa si lleva 2–3 días sin deposición, hay heces muy duras, dolor, sangre, hinchazón abdominal o vómitos.</li>
+                <li><strong>Náuseas o falta de apetito:</strong> No forzar. Ofrecer alimentos tolerados, frescos y fáciles. Consulta si impide comer/beber o mantener medicación.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <span class="letter-tag">Seguridad y movilidad</span>
+              <h3>Evitar caídas y hacer la casa más fácil</h3>
+              <ul>
+                <li><strong>Camino libre:</strong> Retira alfombras sueltas, cables y objetos bajos. Deja luces de paso para la noche.</li>
+                <li><strong>Baño seguro:</strong> Alfombra antideslizante, asiento si hace falta y apoyo firme. No dejar sola a la persona si hay inestabilidad.</li>
+                <li><strong>Traslados sin prisas:</strong> Avisar antes de mover, apoyar por el lado más fuerte y usar calzado cerrado antideslizante.</li>
+                <li><strong>Ayudas técnicas:</strong> Pide valoración (Atención Primaria, ESAD, trabajo social, AECC) para cama articulada, grúa, andador o silla.</li>
+                <li><strong>Supervisión ajustada:</strong> Aumenta la vigilancia ante somnolencia, confusión o debilidad nueva. La prevención evita muchos sustos.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 24px;">
+            <div class="card">
+              <span class="letter-tag">Acompañamiento emocional</span>
+              <h3>Comunicación, ánimo y dignidad</h3>
+              <ul>
+                <li><strong>Hablar con verdad y suavidad:</strong> No hace falta tener respuestas perfectas. Estar presente y escuchar ya sostiene.</li>
+                <li><strong>Frases cortas y claras:</strong> Si hay cansancio cognitivo o afasia, una idea por frase, tono calmado y tiempo para responder.</li>
+                <li><strong>No corregir con brusquedad:</strong> Si confunde fechas o palabras, acompaña sin confrontar. La calma vale más que tener razón.</li>
+                <li><strong>Validar emociones:</strong> El miedo, la rabia o la tristeza no son “mal comportamiento”. Son reacciones humanas ante una situación límite.</li>
+                <li><strong>Preservar identidad:</strong> Música, ropa favorita, una manta, manos cuidadas, perfume suave… los detalles mantienen la dignidad.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <span class="letter-tag">Crisis en casa</span>
+              <h3>Qué hacer ante situaciones difíciles</h3>
+              <ul>
+                <li><strong>Convulsión:</strong> No sujetar con fuerza ni meter nada en la boca. Proteger la cabeza, poner de lado si es posible, medir tiempo y llamar a emergencias según plan médico.</li>
+                <li><strong>Caída:</strong> Mantener la calma, valorar dolor/golpe/conciencia antes de levantar. Si hay dolor intenso, golpe en cabeza, anticoagulantes o duda, consultar/112.</li>
+                <li><strong>Fiebre en tratamiento:</strong> Especialmente durante quimioterapia, sigue la pauta de urgencia indicada por oncología (muchos equipos marcan umbral de 38 °C).</li>
+                <li><strong>Confusión súbita:</strong> Puede deberse a infección, medicación, dolor, estreñimiento, fiebre o problema neurológico. No lo minimices: contacta.</li>
+                <li><strong>Agobio del cuidador:</strong> Si te desbordas, pide relevo. Cuidar agotada/o aumenta errores y sufrimiento. Pedir ayuda es parte del cuidado.</li>
+              </ul>
+              <p style="margin-top:10px; font-size:0.84rem; color:var(--ink-muted);"><strong>Importante:</strong> Estas pautas son orientativas. Tu equipo médico/ESAD debe indicarte el plan concreto para tu caso.</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 24px;">
+            <span class="letter-tag">Lo que aprendí cuidando</span>
+            <h3>Un recordatorio para quien está sosteniendo todo</h3>
+            <div class="grid-2" style="margin-top: 10px;">
+              <div>
+                <h4>Lo importante</h4>
+                <ul>
+                  <li>No todo se resuelve el mismo día. A veces basta con que la medicación esté bien, que haya descanso y que la persona se sienta segura.</li>
+                  <li>Llevar un registro escrito evita discusiones, olvidos y desgaste mental.</li>
+                  <li>Una casa adaptada y tranquila reduce caídas, ansiedad y urgencias evitables.</li>
+                  <li>La dignidad se cuida en lo pequeño: limpiar, peinar, hablar con respeto, preguntar antes de tocar.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Lo que también cuenta</h4>
+                <ul>
+                  <li>La persona cuidadora también necesita comer, dormir y llorar.</li>
+                  <li>Aceptar ayuda no es fallar: es sostener el cuidado en el tiempo.</li>
+                  <li>Hablar con trabajo social pronto ahorra mucho sufrimiento burocrático después.</li>
+                  <li>No estás sola/o por hacerlo “bien”. Estás haciendo algo muy difícil, con amor y con lo que tienes.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 24px;">
+            <span class="letter-tag">Para imprimir</span>
+            <h3>Hoja de registro diario</h3>
+            <p>Una plantilla sencilla para la nevera o la carpeta. Anota solo lo importante: ayuda a detectar patrones y a llegar a la revisión con datos claros.</p>
+            <div class="print-sheet" id="daily-sheet">
+              <h4>Registro del día — fecha: ____________________</h4>
+              <div class="sheet-grid">
+                <div class="sheet-field"><strong>Sueño / descanso:</strong></div>
+                <div class="sheet-field"><strong>Ánimo / respuesta:</strong></div>
+                <div class="sheet-field"><strong>Comidas e hidratación:</strong></div>
+                <div class="sheet-field"><strong>Deposición:</strong></div>
+                <div class="sheet-field"><strong>Medicación administrada (hora):</strong></div>
+                <div class="sheet-field"><strong>Dolor o malestar (0–10):</strong></div>
+              </div>
+              <div class="sheet-block">
+                <div class="label">Síntomas o cambios observados (hora y qué pasó)</div>
+                <div class="sheet-lines"></div>
+              </div>
+              <div class="sheet-block">
+                <div class="label">Incidencias, consultas o llamadas</div>
+                <div class="sheet-lines"></div>
+              </div>
+              <p class="mini-note">Si algo cambia de forma brusca, no esperes a anotarlo: consulta las señales de alarma o llama al 112.</p>
+            </div>
+            <div class="data-actions no-print" style="margin-top:12px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">Imprimir hoja diaria</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORIA -->
+    <section id="historia">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow">La historia detrás de esta guía</span>
+          <h2>Por qué existe este espacio</h2>
+          <p>Esta guía nace de una experiencia real de acompañamiento: de una hija cuidando a su madre, María Fombella, durante su enfermedad. La historia queda aquí porque explica el sentido humano de cada herramienta.</p>
+        </div>
+
+        <div class="container-narrow story-prose">
+          <p>
+            En <strong>abril</strong> recibimos el diagnóstico de glioblastoma. Cuando un nombre así irrumpe en la vida cotidiana, la primera tentación del miedo es desordenarlo todo; comprender la lógica clínica de cada paso y anticipar las necesidades reales se vuelve entonces la mejor forma de proteger a quien queremos.
+          </p>
+          <p>
+            El <strong>14 de mayo</strong> llegó la intervención quirúrgica, punto de inflexión que inauguró meses de seguimiento estrecho y revisiones prácticamente mensuales en el hospital, con continuos ajustes de medicación orientados a controlar el edema, preservar sus funciones y sostener su bienestar.
+          </p>
+          <p>
+            Mi formación y experiencia previa como <strong>TCAE</strong> en hospitales y residencias me permitió trasladar al hogar un cuidado metódico y sereno: llevar un registro riguroso de cada cambio farmacológico tras las altas, observar con criterio los signos neurológicos y garantizar su comodidad y dignidad día tras día hasta su despedida en <strong>diciembre</strong>.
+          </p>
+          <p>
+            De aquel tránsito nace esta publicación abierta: para poner a disposición de cualquier familia la estructura, las preguntas clave y los recursos públicos en España que marcan una diferencia real cuando la cabeza está cansada y hace falta claridad.
+          </p>
+
+          <div class="timeline-pills">
+            <div class="t-pill">
+              <strong>Abril</strong>
+              <span>Confirmación diagnóstica y ordenación inicial de informes y pruebas de imagen.</span>
+            </div>
+            <div class="t-pill">
+              <strong>14 de mayo</strong>
+              <span>Intervención quirúrgica e inicio de los controles periódicos y ajustes terapéuticos.</span>
+            </div>
+            <div class="t-pill">
+              <strong>Hasta diciembre</strong>
+              <span>Cuidado domiciliario continuo, seguimiento mensual y acompañamiento sereno hasta el final.</span>
+            </div>
+          </div>
+
+          <article class="dedication-card" aria-label="Dedicatoria para mi madre">
+            <span class="ded-label">Para ti, mamá</span>
+            <h3>Mi madre, mi amiga y mi refugio</h3>
+            <p>
+              Mamá, qué privilegio tan inmenso el mío haber sido tu hija y haber compartido contigo, además, una amistad limpia, lúcida y sin artificios. Nos entendíamos sin necesidad de adornar nada, sabíamos reírnos incluso en mitad del cansancio y sostenernos en silencio cuando las circunstancias apretaban.
+            </p>
+            <p>
+              Desde abril hasta diciembre, pasando por el 14 de mayo, estuve contigo con el vínculo de hija, la lealtad de amiga y la serenidad de saber cuidarte en cada regreso a casa y en cada ajuste de medicación. Procurar tu comodidad, tu calma y tu dignidad cada día fue lo más natural que he hecho nunca, porque eras mi refugio y mi persona favorita.
+            </p>
+            <p>
+              Fuiste claridad, ternura y verdad hasta el final. Hoy este espacio lleva tu nombre en mi recuerdo y tu forma de querer sigue aquí convertida en apoyo concreto para otras familias.
+            </p>
+            <p>
+              Te quiero con toda mi alma, amiga y madre mía. Siempre juntas.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARTAS -->
+    <section id="cartas">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Palabras que sostienen</span>
+          <h2>Cartas para los días difíciles</h2>
+          <p>Cuatro textos breves para leer despacio según el momento del camino.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="letter-card">
+            <span class="letter-tag">Carta I · El impacto inicial</span>
+            <h3>Ante el primer diagnóstico</h3>
+            <p>
+              Respira. Cuando se pronuncia por primera vez la palabra glioblastoma, el tiempo parece comprimirse y surge la urgencia de resolverlo todo en una sola tarde. No hace falta anticipar cada escenario futuro hoy: basta con ordenar el paso inmediato, comprender la pauta vigente, anotar una pregunta concreta y avanzar con serenidad.
+            </p>
+          </article>
+
+          <article class="letter-card">
+            <span class="letter-tag">Carta II · El cuidado silencioso en casa</span>
+            <h3>Para quien sostiene en el hogar</h3>
+            <p>
+              Cuidar día tras día exige una atención constante a los detalles: horarios de medicación, cambios sutiles en el descanso, gestiones administrativas y contención emocional. Reconocer el propio cansancio y aceptar ayuda práctica no resta entrega; es la condición indispensable para seguir cuidando con lucidez y ternura.
+            </p>
+          </article>
+
+          <article class="letter-card">
+            <span class="letter-tag">Carta III · La rutina hospitalaria mensual</span>
+            <h3>Entre el hospital y la casa</h3>
+            <p>
+              Hay etapas marcadas por analíticas, resonancias y revisiones casi mensuales donde la vida parece caber entera en una carpeta de informes. En medio de cada ajuste farmacológico y cada ingreso, preservar espacios de normalidad, conversación tranquila y dignidad en el propio hogar tiene un valor insustituible.
+            </p>
+          </article>
+
+          <article class="letter-card">
+            <span class="letter-tag">Carta IV · La memoria tras la pérdida</span>
+            <h3>Aprender a querer en ausencia</h3>
+            <p>
+              El amor entregado cuidando no desaparece cuando llega el silencio: permanece integrado en la propia mirada, en la capacidad de comprender el dolor ajeno sin estridencias y en la voluntad de dejar herramientas útiles para quienes hoy atraviesan este mismo tramo.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPACIO DE DESAHOGO (COMUNIDAD Y ESCUCHA) -->
+    <section id="desahogo">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Aquí también cabe lo que pesa</span>
+          <h2>Espacio de Desahogo</h2>
+          <p>Un lugar abierto para escribir con honestidad lo que estás viviendo: el miedo, el cansancio, la rabia, la tristeza o lo que no te atreves a decir en voz alta. No hace falta estar bien para escribir aquí.</p>
+        </div>
+
+        <div class="vent-banner no-print">
+          <div class="vent-counter-pill">
+            <span class="vent-dot" aria-hidden="true"></span>
+            <span><strong id="vent-count">0</strong> mensajes en el espacio</span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--ink-muted); max-width:700px; margin:0;">Este es un <strong>espacio compartido</strong> para que las personas que acompañan puedan desahogarse y <strong>responderse con respeto</strong>. Los mensajes son visibles para quien visite esta página. No compartas datos personales sensibles (teléfonos, direcciones, DNI, datos médicos identificables).</p>
+        </div>
+
+        <div class="card no-print">
+          <div class="gentle-note">
+            <strong>Importante:</strong> este es un espacio de apoyo entre personas, no un chat con profesionales ni un servicio de urgencias. No sustituye la atención médica ni la psicológica. Si hay riesgo inmediato o necesitas ayuda urgente, llama al <strong>112</strong> (emergencias) o al <strong>024</strong> (Línea de Atención a la Conducta Suicida, 24 h). También puedes llamar al <strong>900 100 036</strong> (AECC, 24 h).
+          </div>
+
+          <ul class="vent-guidelines" aria-label="Pautas del espacio">
+            <li>Escribe con respeto y desde tu experiencia</li>
+            <li>No hace falta dar consejos: a veces basta con estar</li>
+            <li>Puedes usar un nombre ficticio o quedarte en anónimo</li>
+            <li>No compartas datos personales sensibles (teléfono, dirección, DNI, informes con datos identificables)</li>
+            <li>Si ves un mensaje preocupante, anima con cariño a pedir ayuda profesional (112 / 024 / 900 100 036)</li>
+          </ul>
+          <p class="mini-note" style="margin-top:-4px; margin-bottom:16px;"><strong>Normas y privacidad:</strong> los mensajes son públicos y deben cuidar a la comunidad. Este espacio usa un <strong>filtro automático de respeto</strong> que analiza el tono y la intención del mensaje y bloquea faltas de respeto, insultos, desprecio, amenazas o contenido dañino antes de publicarlo. No se guardan reportes en Supabase. Si algo se escapa, usa “Avisar” para que se revise manualmente. Para pedir la retirada de un mensaje propio, contacta con la persona responsable de la web.</p>
+
+          <form id="vent-form" onsubmit="addVentNote(event)">
+            <div class="vent-form-grid">
+              <div>
+                <label for="vent-author" class="field-label">Cómo quieres firmar <span class="field-hint">(opcional)</span></label>
+                <input type="text" id="vent-author" name="autor" placeholder="Tu nombre, un alias o anónimo" maxlength="40" />
+              </div>
+              <div>
+                <label for="vent-mood" class="field-label">¿Cómo te sientes ahora?</label>
+                <select id="vent-mood" name="estado">
+                  <option value="Necesito soltarlo">Necesito soltarlo</option>
+                  <option value="Agotado/a">Agotado/a</option>
+                  <option value="Con miedo">Con miedo</option>
+                  <option value="Triste">Triste</option>
+                  <option value="Enfadado/a">Enfadado/a</option>
+                  <option value="Confundido/a">Confundido/a</option>
+                  <option value="Solo/a">Solo/a</option>
+                  <option value="Con un poco de alivio">Con un poco de alivio</option>
+                  <option value="Agradecido/a">Agradecido/a</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="vent-text" class="field-label">¿Qué llevas dentro? <span class="field-hint">(tu mensaje será visible para otras personas)</span></label>
+              <textarea id="vent-text" name="mensaje" rows="5" required maxlength="2000" placeholder="Escribe lo que necesites soltar. Aquí otras personas que pasan por algo parecido podrán leerte y responderte con respeto..." oninput="updateVentCharCount()"></textarea>
+              <div class="vent-meta-row">
+                <span class="char-count" id="vent-char-count">0 / 2000</span>
+              </div>
+            </div>
+
+            <div class="vent-actions">
+              <button type="submit" class="btn btn-primary" id="vent-submit-btn">Publicar mensaje</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="clearVentForm()">Limpiar</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="refreshVentNotes()">Actualizar mensajes</button>
+            </div>
+            <p class="vent-status" id="vent-status" aria-live="polite"></p>
+          </form>
+        </div>
+
+            <div style="margin-top: 28px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <h3 style="font-size:1.6rem; margin:0;">Mensajes de la comunidad</h3>
+          <p style="font-size:0.84rem; color:var(--ink-muted); margin:0;">Lee con calma y responde solo si te sale. A veces un “te leo” o “no estás sola/o” ayuda mucho.</p>
+        </div>
+
+        <div class="vent-wall" id="vent-wall" aria-live="polite">
+          <!-- Las notas se renderizan aquí -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong class="serif" style="font-size: 1.5rem; color: var(--ink);">María Fombella — Espacio de Acompañamiento</strong>
+          <p style="margin-top: 8px;">
+            Iniciativa personal sin ánimo de lucro creada por su hija en memoria de María Fombella. Un espacio abierto, gratuito y riguroso para acompañar a familias frente al glioblastoma.
+          </p>
+        </div>
+        <div>
+          <strong>Teléfonos oficiales en España</strong>
+          <p style="margin-top: 6px;">AECC 24h gratuito: <strong>900 100 036</strong><br />Emergencias sanitarias: <strong>112</strong><br />Atención a la conducta suicida (24h): <strong>024</strong></p>
+        </div>
+      </div>
+      <div class="legal-notice">
+        <strong>Aviso informativo y legal:</strong> Este sitio web es una iniciativa personal sin carácter comercial ni entidad fundacional constituida. Los contenidos, registros farmacológicos y listas de verificación tienen finalidad exclusivamente orientativa y organizativa, y <strong>en ningún caso sustituyen el diagnóstico, la prescripción ni el criterio de su equipo médico</strong>. Este espacio no dispone de consultorio clínico ni buzón de respuesta profesional. Los mensajes compartidos en el «Espacio de Desahogo» son expresiones personales de quienes participan y no constituyen orientación sanitaria ni psicológica individualizada.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Barra sutil de progreso de lectura
+    window.addEventListener('scroll', function() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+      const bar = document.getElementById('reading-progress');
+      if (bar) bar.style.width = pct + '%';
+    }, { passive: true });
+
+    // Tamaño de texto (accesibilidad)
+    function applyTextSize(large) {
+      document.documentElement.classList.toggle('text-large', !!large);
+      const btn = document.getElementById('text-toggle');
+      if (btn) btn.setAttribute('aria-pressed', String(!!large));
+      try { localStorage.setItem('mf_large_text', large ? '1' : '0'); } catch (err) {}
+    }
+
+    function toggleTextSize() {
+      const large = !document.documentElement.classList.contains('text-large');
+      applyTextSize(large);
+      showToast(large ? 'Texto ampliado.' : 'Texto en tamaño normal.');
+    }
+
+    // Notificación discreta
+    let toastTimer = null;
+    function showToast(text) {
+      const el = document.getElementById('toast-msg');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('visible'), 3400);
+    }
+
+    // Pestañas
+    function syncTabs(activeTabId) {
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(b => {
+        const active = b.getAttribute('aria-controls') === activeTabId;
+        b.setAttribute('aria-selected', String(active));
+        b.tabIndex = active ? 0 : -1;
+        const panel = document.getElementById(b.getAttribute('aria-controls'));
+        if (panel && !panel.hasAttribute('role')) {
+          panel.setAttribute('role', 'tabpanel');
+          panel.setAttribute('aria-labelledby', b.id);
+        }
+      });
+    }
+
+    function openTab(evt, tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+      syncTabs(tabId);
+    }
+
+    function switchTab(btn, tabId) {
+      if (!btn || !tabId) return;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById(tabId);
+      if (panel) panel.classList.add('active');
+      btn.classList.add('active');
+      syncTabs(tabId);
+    }
+
+    function openTabById(tabId, btnIndex, scrollToId) {
+      const panels = document.querySelectorAll('.tab-panel');
+      const buttons = document.querySelectorAll('.tab-btn');
+      panels.forEach(p => p.classList.remove('active'));
+      buttons.forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById(tabId);
+      if (panel) panel.classList.add('active');
+      if (buttons[btnIndex]) buttons[btnIndex].classList.add('active');
+      syncTabs(tabId);
+      const target = document.getElementById(scrollToId || 'guia');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function initTabsKeyboard() {
+      const bar = document.querySelector('.tabs-bar');
+      if (!bar) return;
+      bar.addEventListener('keydown', function(e) {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        const buttons = Array.from(this.querySelectorAll('.tab-btn'));
+        const current = buttons.indexOf(document.activeElement);
+        if (current < 0) return;
+        let next = current;
+        if (e.key === 'ArrowLeft') next = (current - 1 + buttons.length) % buttons.length;
+        if (e.key === 'ArrowRight') next = (current + 1) % buttons.length;
+        if (e.key === 'Home') next = 0;
+        if (e.key === 'End') next = buttons.length - 1;
+        e.preventDefault();
+        buttons[next].focus();
+        buttons[next].click();
+      });
+    }
+
+    // Checklists interactivas (con guardado local)
+    function checklistStorageKey(listId) { return 'mf_check_' + listId; }
+
+    function saveChecklistState(listId) {
+      const list = document.getElementById(listId);
+      if (!list) return;
+      const states = Array.from(list.querySelectorAll('input[type="checkbox"]')).map(cb => !!cb.checked);
+      try { localStorage.setItem(checklistStorageKey(listId), JSON.stringify(states)); } catch (err) {}
+    }
+
+    function restoreChecklistState(listId) {
+      const list = document.getElementById(listId);
+      if (!list) return;
+      let states = [];
+      try { states = JSON.parse(localStorage.getItem(checklistStorageKey(listId)) || '[]'); } catch (err) { states = []; }
+      Array.from(list.querySelectorAll('li')).forEach((li, i) => {
+        const cb = li.querySelector('input[type="checkbox"]');
+        if (!cb) return;
+        cb.checked = !!states[i];
+        li.classList.toggle('checked', cb.checked);
+      });
+    }
+
+    function toggleCheck(li, evt) {
+      const cb = li.querySelector('input[type="checkbox"]');
+      if (evt && evt.target !== cb) cb.checked = !cb.checked;
+      li.classList.toggle('checked', cb.checked);
+      const list = li.closest('[id]');
+      if (list && list.id) saveChecklistState(list.id);
+    }
+
+    // Cuaderno farmacológico
+    let medRows = [];
+    const defaultMedRows = [
+      { time: '08:00', name: 'Ejemplo: Protector gástrico', dose: '1 comprimido en ayunas', note: 'Mantener igual tras el alta' },
+      { time: '09:00', name: 'Ejemplo: Corticoide (según pauta médica)', dose: 'Según informe vigente', note: 'Revisar fecha de descenso' }
+    ];
+
+    try {
+      medRows = JSON.parse(localStorage.getItem('mf_meds') || 'null') || defaultMedRows;
+    } catch (err) {
+      medRows = defaultMedRows;
+    }
+
+    function persistMeds() {
+      try { localStorage.setItem('mf_meds', JSON.stringify(medRows)); } catch (err) {}
+    }
+
+    function renderMeds() {
+      const tbody = document.getElementById('med-tbody');
+      tbody.innerHTML = medRows.map((r, i) => `
+        <tr>
+          <td><strong>${escapeHtml(r.time)}</strong></td>
+          <td>${escapeHtml(r.name)}</td>
+          <td>${escapeHtml(r.dose)}</td>
+          <td>${escapeHtml(r.note)}</td>
+          <td class="no-print"><button type="button" class="del-row" onclick="removeMedRow(${i})">Quitar</button></td>
+        </tr>
+      `).join('');
+      try {
+        localStorage.setItem('mf_meds', JSON.stringify(medRows));
+      } catch (err) {}
+    }
+
+    function addMedRow() {
+      const time = document.getElementById('med-time').value.trim() || '—';
+      const name = document.getElementById('med-name').value.trim();
+      const dose = document.getElementById('med-dose').value.trim() || 'Según pauta';
+      const note = document.getElementById('med-note').value.trim() || 'Sin cambios';
+      if (!name) {
+        showToast('Indica el nombre del medicamento antes de añadir.');
+        return;
+      }
+      medRows.push({ time, name, dose, note });
+      ['med-time', 'med-name', 'med-dose', 'med-note'].forEach(id => document.getElementById(id).value = '');
+      renderMeds();
+      showToast('Medicamento añadido al cuaderno.');
+    }
+
+    function removeMedRow(idx) {
+      medRows.splice(idx, 1);
+      renderMeds();
+    }
+
+    function downloadNotebookTxt() {
+      const qChecked = Array.from(document.querySelectorAll('#list-questions input[type="checkbox"]:checked'))
+        .map(cb => '- ' + cb.nextElementSibling.textContent.trim());
+      const bagChecked = Array.from(document.querySelectorAll('#list-bag input[type="checkbox"]:checked'))
+        .map(cb => '- ' + cb.nextElementSibling.textContent.trim());
+      const obsChecked = Array.from(document.querySelectorAll('#list-observacion input[type="checkbox"]:checked'))
+        .map(cb => '- ' + cb.nextElementSibling.textContent.trim());
+      const medsText = medRows.length
+        ? medRows.map(r => `- [${r.time}] ${r.name} | ${r.dose} | ${r.note}`).join('\n')
+        : '- Sin filas registradas';
+
+      const summary = [
+        'RESUMEN DE CUADERNO CLÍNICO (GLIOBLASTOMA)',
+        '============================================',
+        '',
+        '1. MEDICACIÓN Y CAMBIOS TRAS INGRESO:',
+        medsText,
+        '',
+        '2. PREGUNTAS MARCADAS PARA CONSULTA:',
+        qChecked.length ? qChecked.join('\n') : '- Ninguna marcada aún',
+        '',
+        '3. MOCHILA DE URGENCIAS PREPARADA:',
+        bagChecked.length ? bagChecked.join('\n') : '- Ninguna marcada aún',
+        '',
+        '4. OBSERVACIONES MARCADAS (ENTRE REVISIONES):',
+        obsChecked.length ? obsChecked.join('\n') : '- Ninguna marcada aún'
+      ].join('\n');
+
+      const blob = new Blob([summary], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cuaderno-glioblastoma.txt';
+      a.click();
+      showToast('Resumen descargado en formato .txt.');
+    }
+
+    // Ficha rápida de urgencias (guardada en local)
+    const URGENCY_KEY = 'mf_urgency_sheet';
+
+    function collectUrgencySheet() {
+      const data = {};
+      document.querySelectorAll('.us-field').forEach(el => { data[el.dataset.key] = el.value; });
+      document.querySelectorAll('.us-check').forEach(el => { data[el.dataset.key] = !!el.checked; });
+      return data;
+    }
+
+    function saveUrgencySheet() {
+      try { localStorage.setItem(URGENCY_KEY, JSON.stringify(collectUrgencySheet())); } catch (err) {}
+    }
+
+    function loadUrgencySheet() {
+      let data = {};
+      try { data = JSON.parse(localStorage.getItem(URGENCY_KEY) || '{}') || {}; } catch (err) { data = {}; }
+      document.querySelectorAll('.us-field').forEach(el => {
+        if (Object.prototype.hasOwnProperty.call(data, el.dataset.key)) el.value = data[el.dataset.key] ?? '';
+      });
+      document.querySelectorAll('.us-check').forEach(el => {
+        if (Object.prototype.hasOwnProperty.call(data, el.dataset.key)) el.checked = !!data[el.dataset.key];
+      });
+    }
+
+    function bindUrgencySheet() {
+      document.querySelectorAll('.us-field').forEach(el => {
+        el.addEventListener('input', saveUrgencySheet);
+      });
+      document.querySelectorAll('.us-check').forEach(el => {
+        el.addEventListener('change', saveUrgencySheet);
+      });
+      loadUrgencySheet();
+    }
+
+    function fillUrgencyMedsFromNotebook() {
+      const meds = medRows.length
+        ? medRows.map(r => `${r.time} - ${r.name} | ${r.dose}${r.note && r.note !== 'Sin cambios' ? ' (' + r.note + ')' : ''}`).join('\n')
+        : '';
+      const ta = document.getElementById('us-meds');
+      if (!ta) return;
+      if (ta.value.trim() && !confirm('Esto reemplazará el texto de medicación de la ficha por la lista del cuaderno. ¿Continuar?')) return;
+      ta.value = meds;
+      saveUrgencySheet();
+      showToast(meds ? 'Medicación copiada desde el cuaderno.' : 'No hay medicación en el cuaderno para copiar.');
+    }
+
+    function clearUrgencySheet() {
+      if (!confirm('¿Vaciar los campos de la ficha de urgencias en este dispositivo?')) return;
+      document.querySelectorAll('.us-field').forEach(el => { if (el.dataset.key !== 'dx') el.value = ''; });
+      const dx = document.getElementById('us-dx'); if (dx && !dx.value) dx.value = 'Glioblastoma';
+      document.querySelectorAll('.us-check').forEach(el => { el.checked = false; });
+      saveUrgencySheet();
+      showToast('Ficha de urgencias vaciada.');
+    }
+
+    function printUrgencySheet() {
+      document.body.classList.add('print-single-sheet');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-single-sheet'), 300);
+    }
+
+
+    function getChecklistStateById(listId) {
+      const list = document.getElementById(listId);
+      if (!list) return [];
+      return Array.from(list.querySelectorAll('input[type="checkbox"]')).map(cb => !!cb.checked);
+    }
+    function applyChecklistStateById(listId, states) {
+      const list = document.getElementById(listId);
+      if (!list || !Array.isArray(states)) return;
+      Array.from(list.querySelectorAll('li')).forEach((li, i) => {
+        const cb = li.querySelector('input[type="checkbox"]');
+        if (!cb) return;
+        cb.checked = !!states[i];
+        li.classList.toggle('checked', cb.checked);
+      });
+      saveChecklistState(listId);
+    }
+
+    function exportCareData() {
+      const data = {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        meds: medRows,
+        checklists: {
+          'list-questions': getChecklistStateById('list-questions'),
+          'list-bag': getChecklistStateById('list-bag'),
+          'list-observacion': getChecklistStateById('list-observacion')
+        },
+        urgencySheet: collectUrgencySheet(),
+        ventNotes: ventNotes
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'datos-guia-glioblastoma.json';
+      a.click();
+      showToast('Datos exportados en JSON.');
+    }
+
+    function importCareData(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.meds)) {
+            medRows = data.meds.map(r => ({
+              time: String(r.time || '—'),
+              name: String(r.name || ''),
+              dose: String(r.dose || ''),
+              note: String(r.note || '')
+            })).filter(r => r.name.trim());
+            renderMeds();
+          }
+          if (data.checklists && typeof data.checklists === 'object') {
+            Object.keys(data.checklists).forEach(id => applyChecklistStateById(id, data.checklists[id]));
+          }
+          if (data.urgencySheet && typeof data.urgencySheet === 'object') {
+            try { localStorage.setItem(URGENCY_KEY, JSON.stringify(data.urgencySheet)); } catch (err) {}
+            loadUrgencySheet();
+          }
+          if (Array.isArray(data.ventNotes)) {
+            ventNotes = data.ventNotes.filter(n => n && typeof n.text === 'string' && n.text.trim()).map(n => ({
+              id: n.id || ('v-' + Date.now() + '-' + Math.random().toString(36).slice(2,7)),
+              text: String(n.text),
+              author: String(n.author || 'Anónimo'),
+              mood: String(n.mood || 'Necesito soltarlo'),
+              date: String(n.date || ''),
+              supports: Number(n.supports || 0),
+              supported: !!n.supported,
+              isPrivate: !!n.isPrivate
+            }));
+            persistVentNotes();
+            renderVentNotes();
+          }
+          showToast('Datos importados correctamente.');
+        } catch (err) {
+          showToast('No se pudo importar el archivo JSON.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+    // Espacio de Desahogo (compartido con respuestas)
+    // MODO COMPARTIDO REAL (ya configurado): conectado a Supabase para que los mensajes sean visibles entre personas.
+    const VENT_CONFIG = {
+      url: 'https://wrkmihpslgljgoohgcoe.supabase.co',            // Project URL (Supabase → Project Settings → API)
+      anonKey: 'sb_publishable__vpy3-Q1rSWC-lZI3VjpFw_Wb8ljJNm',   // Clave pública (publishable/anon)
+      table: 'messages',
+      reportEmail: 'buzoncuidadofamiliar@gmail.com', // Correo de contacto
+      web3formsAccessKey: '9784a3aa-f8d6-4b7a-b400-f254cd84864d', // Web3Forms (correo)
+      emailAlerts: true,       // Avisos (botón Avisar) por correo
+      emailNewMessages: false  // Desactivado para evitar fallos; los avisos (botón Avisar) sí se envían por correo
+    };
+
+    function ventMode() { return (VENT_CONFIG.url && VENT_CONFIG.anonKey) ? 'shared' : 'local'; }
+
+    let ventNotes = [];
+    let openReplyId = null;
+
+    function makeLocalId() { return 'v-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7); }
+
+    function normalizeModerationText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zñ0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function collapseRepeats(str) {
+      // Reduce repeticiones exageradas para detectar evasiones (muuuereeete -> muereete).
+      return String(str || '').replace(/(.)\1{2,}/g, '$1$1');
+    }
+
+    function normalizeForModeration(str) {
+      const raw = String(str || '');
+      const deob = raw
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[0@]/g, 'o').replace(/[1!|]/g, 'i').replace(/[3]/g, 'e').replace(/[4]/g, 'a').replace(/[5$]/g, 's').replace(/[7+]/g, 't').replace(/[8]/g, 'b')
+        .replace(/[^a-zñ\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const collapsed = collapseRepeats(deob).replace(/\s+/g, ' ').trim(); // "muuuereete" -> "muereete"
+      const skeleton = deob.replace(/(.)\1+/g, '$1').replace(/\s+/g, ' ').trim(); // "muuuereete" -> "muerete"
+      const compact = collapsed.replace(/\s+/g, '');
+      const compactSkeleton = skeleton.replace(/\s+/g, '');
+      return { raw, norm: deob, norm1: collapsed, skeleton, compact, compactSkeleton };
+    }
+
+    function analyzeCommunityMessage(text) {
+      const raw = String(text || '').trim();
+      if (!raw) return { ok: true };
+
+      const m = normalizeForModeration(raw);
+      const norm1 = m.norm1;
+      const compact = m.compact;
+      const skeleton = m.skeleton;
+      const compactSkeleton = m.compactSkeleton;
+
+      // Seguridad básica: enlaces/spam
+      if (/(https?:\/\/|www\.|wa\.me\/|t\.me\/)/i.test(raw) || /\bwww\s*\.\s*\S+/i.test(raw)) {
+        return { ok: false, reason: 'link', message: 'Por seguridad, no se permiten enlaces en este espacio. Puedes escribir tu mensaje sin links.' };
+      }
+      if (/(.)\1{7,}/.test(raw)) {
+        return { ok: false, reason: 'spam', message: 'El mensaje parece spam. Revísalo y escríbelo de forma clara y respetuosa.' };
+      }
+      const letters = raw.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g,'');
+      if (letters.length >= 30) {
+        const upper = letters.replace(/[^A-ZÁÉÍÓÚÜÑ]/g,'').length;
+        if ((upper / letters.length) > 0.85) {
+          return { ok: false, reason: 'tone', message: 'Para cuidar el tono del espacio, evita escribir todo en mayúsculas. Gracias.' };
+        }
+      }
+
+      // --- Análisis de tono/intención (heurístico local) ---
+      const mentionsOther = /\b(tu|te|ti|contigo|vos|usted|ustedes|le|lo|la|os|les|alguien|nadie|gente|todos|todas|sois|eres|son)\b/.test(norm1);
+      const selfRef = /\b(yo|me|mi|conmigo|estoy|siento|tengo|necesito)\b/.test(norm1);
+      const imperative = /(^|\s)(vete|anda|calla|cierra|largate|largo|fuera|basta|deja|hazte|mirate|metete)(\s|$)/.test(norm1);
+      const wishOrCommand = /(^|\s)(ojala|espero|quiero|deberias|debes|tienes que|hay que|que se|que te)(\s|$)/.test(norm1);
+
+      // Intención de daño (muerte/suicidio/violencia) por señales semánticas + forma compacta
+      const deathIntent = /(muer|morir|fallec|difunt|suicid|ahorc|corta[a-z]*\s+venas|pega[a-z]*\s+un\s+tiro|dispar)/.test(norm1);
+      const violenceIntent = /(matar|golp|pegar|paliz|apun|acuch|revent|romper\s+la\s+cara|partir\s+la\s+cara|viol[aeo]|abus[ao])/.test(norm1) || /\bte\s+(mato|pego|reviento|violo)\b/.test(norm1);
+      const contemptIntent = /(no\s+vales\s+nada|no\s+sirves\s+para\s+nada|nadie\s+te\s+quiere|a\s+nadie\s+le\s+importas|das\s+asco|que\s+asco|no\s+mereces\s+vivir|desaparece|desaparec|vete\s+a\s+la\s+mierda)/.test(norm1);
+      const disappearWish = /\b(ojala|que)\s+(te\s+|se\s+)?(desaparezcas|desaparecieras|largues|pudras|sufras|mueras)\b/.test(norm1) || compact.includes('desaparezcas') || compact.includes('desaparecieras') || compact.includes('ojaladesaparezcas');
+
+      const directedJudgement = /\b(eres|sois|son|pareces|pareceis)\s+(un|una|unos|unas)?\s*[a-zñ]{2,}/.test(norm1);
+      const demeaningAddress = mentionsOther && (imperative || /\b(calla|cierra\s+la\s+boca|vete|largate)\b/.test(norm1));
+
+      // Señal de descalificación (categoría semántica amplia)
+      const disrespectSignal = /\b(idiot|imbecil|estupid|subnormal|retrasad|mongol|tont|bob|mem|lerd|inutil|fracasad|perdedor|pringad|payas|patetic|miserabl|desgraciad|maldit|basur|escori|gentuz|asqueros|apest|asco|mierd|put[ao]|zorr|cabron|gilipol|jilipol|maricon|pendej|bolud|capull|cerd|guarr|rat[ao]|nazi|fascist|racist|hij[oa]\s+de\s+puta|hdp)\b/.test(norm1);
+
+      const evasionDeath = compactSkeleton.includes('muerete') || compactSkeleton.includes('matate') || compactSkeleton.includes('suicidate') || /(mu+e+r+e+t+e+|ma+t+a+t+e+|su+i+c+i+d+a+t+e+)/.test(compact);
+      const compactHarm = /(muerete|matate|suicidate|ojalatemuer|quetemuer|veteamorir|andamorir|nomerecesvivir|tevoyamatar|temato|pegateuntiro|ahorcate|cortatelasvenas|teviolo|teviol)/.test(compact) || /(muerete|matate|suicidate|ojalatemuer|quetemuer|veteamorir|andamorir|nomerecesvivir|tevoyamatar|temato|pegateuntiro|ahorcate|cortatelasvenas|teviolo|teviol)/.test(compactSkeleton) || evasionDeath;
+      const compactDisrespect = /(hijodeputa|hijaputa|vetealamierda|callate|cierra?laboca|nadietequiere|dasasco|queascodas|eresun|soisunos|sonunos|idiot|imbecil|estupid|subnormal|inutil|basura|escoria|gilipol|maricon|tont[ao]|bob[ao]|put[ao]|zorra|cabron|mierda|hdp)/.test(compact) || /(hijodeputa|hijaputa|vetealamierda|callate|cierra?laboca|nadietequiere|dasasco|queascodas|eresun|soisunos|sonunos|idiot|imbecil|estupid|subnormal|inutil|basura|escoria|gilipol|maricon|tont[ao]|bob[ao]|put[ao]|zorra|cabron|mierda|hdp)/.test(compactSkeleton);
+
+      const directed = mentionsOther || imperative || directedJudgement;
+      const harmfulDirected = (deathIntent && (directed || wishOrCommand || compactHarm || compact.length <= 30)) || (violenceIntent && (directed || wishOrCommand)) || contemptIntent || compactHarm || evasionDeath || (disappearWish && (mentionsOther || directed || wishOrCommand));
+
+      if (harmfulDirected) {
+        return { ok: false, reason: 'harm', message: 'No se puede publicar este mensaje porque el análisis detecta un tono dañino (ataque, amenaza, desprecio o deseo de daño). Este espacio debe ser seguro y empático. Si hay peligro inmediato, llama al 112; si necesitas apoyo urgente, 024.' };
+      }
+
+      // Falta de respeto / descalificación / humillación
+      // Falta de respeto / descalificación / humillación / hostilidad (tono e intención)
+      const disrespectDirected = ((demeaningAddress || (directedJudgement && (mentionsOther || disrespectSignal)) || (directed && disrespectSignal)) && !(selfRef && !mentionsOther && !directedJudgement));
+      const hostileToGroup = /\b(sois|son)\s+(unos|unas)\b/.test(norm1) && (disrespectSignal || directedJudgement || compactDisrespect);
+      const harshDismissal = mentionsOther && disrespectSignal;
+      const compactInsult = compactDisrespect && (mentionsOther || directedJudgement || imperative || compact.length <= 40);
+
+      // Burla / desprecio / humillación (sin insulto explícito)
+      const mockery = /\b(que pena das|das pena|ridicul[oa]|patetic[oa]|verguenza ajena|de risa|payas[oa]|bromita)\b/.test(norm1) || compact.includes('daspena') || compact.includes('verguenzaajena');
+      const dehumanizing = /\b(animal|bicho|escoria|basura|sobras|estorbo|cancer|plaga)\b/.test(norm1);
+      const exclusion = /\b(vete|largate|fuera de aqui|no pintas nada|no molestes|nadie te ha pedido)\b/.test(norm1) || compact.includes('nopintasnada');
+
+      // Hostilidad sexual / acoso
+      const sexualHarass = /\b(guarr[ao]|cerd[ao]|maricon|puta|zorra|polla|verga|follar|teta|culo)\b/.test(norm1) && (mentionsOther || directedJudgement || imperative || compact.length <= 40);
+
+      // Hostilidad general fuerte dirigida a otros
+      const hostileGeneral = (directed && (imperative || wishOrCommand) && (disrespectSignal || mockery || dehumanizing || exclusion));
+
+      const shortDirectedInsult = (directed || directedJudgement || mentionsOther) && compactDisrespect && compact.length <= 35;
+      if (disrespectDirected || hostileToGroup || harshDismissal || contemptIntent || compactInsult || mockery || (directed && dehumanizing) || sexualHarass || hostileGeneral || exclusion || shortDirectedInsult) {
+        return { ok: false, reason: 'disrespect', message: 'Este espacio es para acompañarse con respeto y empatía. El mensaje no se publica porque el análisis detecta falta de respeto, burla, desprecio o una forma hiriente de dirigirse a alguien. Reformúlalo desde el cuidado.' };
+      }
+
+      return { ok: true };
+    }
+
+    function getModerationIssue(text) {
+      const result = analyzeCommunityMessage(text);
+      return result.ok ? '' : (result.message || 'Este mensaje no se puede publicar porque no cumple las normas de respeto y cuidado.');
+    }
+    function normalizeNote(n) {
+      return {
+        id: String(n.id || makeLocalId()),
+        parent_id: n.parent_id ? String(n.parent_id) : null,
+        text: String(n.text || ''),
+        author: String(n.author || 'Anónimo'),
+        mood: String(n.mood || 'Necesito soltarlo'),
+        date: n.date || (n.created_at ? new Date(n.created_at).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : ''),
+        created_at: n.created_at || new Date().toISOString(),
+        supports: Number(n.supports || 0),
+        supported: !!n.supported
+      };
+    }
+
+    function loadLocalVentNotes() {
+      let raw = null;
+      try { raw = JSON.parse(localStorage.getItem('mf_vent_notes') || 'null'); } catch (err) { raw = null; }
+      if (!Array.isArray(raw)) {
+        let legacy = [];
+        try { legacy = JSON.parse(localStorage.getItem('mf_lights') || '[]'); } catch (e) { legacy = []; }
+        if (Array.isArray(legacy) && legacy.length) {
+          raw = legacy.map((n, i) => ({
+            id: 'legacy-' + i + '-' + Math.random().toString(36).slice(2, 7),
+            parent_id: null,
+            text: n.text || '',
+            author: n.author || 'Anónimo',
+            mood: 'Necesito soltarlo',
+            date: n.date || '',
+            created_at: new Date().toISOString(),
+            supports: 0,
+            supported: false
+          })).filter(n => String(n.text).trim());
+        } else {
+          raw = [
+            { id: 'seed-1', parent_id: null, text: 'Algunos días hago todo lo que hay que hacer y aun así siento que no llego. Me cuesta admitir lo agotada que estoy porque siento que no tengo derecho a quejarme.', author: 'Familiar cuidadora', mood: 'Agotado/a', date: 'Mensaje de bienvenida', created_at: new Date().toISOString(), supports: 7, supported: false },
+            { id: 'seed-2', parent_id: null, text: 'Tengo miedo de lo que viene y al mismo tiempo culpa por tener miedo. Escribirlo aquí ya me quita un poco de peso de encima.', author: 'Anónimo', mood: 'Con miedo', date: 'Mensaje de bienvenida', created_at: new Date().toISOString(), supports: 5, supported: false }
+          ];
+        }
+      }
+      ventNotes = raw.map(normalizeNote).filter(n => n.text.trim());
+      persistVentNotes();
+    }
+
+    function persistVentNotes() {
+      try { localStorage.setItem('mf_vent_notes', JSON.stringify(ventNotes)); } catch (err) {}
+    }
+
+    function setVentStatus(msg, kind) {
+      const el = document.getElementById('vent-status');
+      if (!el) return;
+      el.textContent = msg || '';
+      el.className = 'vent-status' + (kind ? ' ' + kind : '');
+    }
+
+    function updateVentCharCount() {
+      const el = document.getElementById('vent-text');
+      const counter = document.getElementById('vent-char-count');
+      if (!el || !counter) return;
+      const max = Number(el.maxLength) || 2000;
+      const len = el.value.length;
+      counter.textContent = len + ' / ' + max;
+      counter.className = 'char-count' + (len >= max ? ' at-limit' : (len > max - 150 ? ' near-limit' : ''));
+    }
+
+    function escapeMultilineHtml(str) {
+      return escapeHtml(str).replace(/\n/g, '<br>');
+    }
+
+    async function supabaseFetch(path, options) {
+      const base = VENT_CONFIG.url.replace(/\/$/, '').replace(/\/rest\/v1$/i, '');
+      const url = base + path;
+      const headers = Object.assign({
+        'apikey': VENT_CONFIG.anonKey,
+        'Authorization': 'Bearer ' + VENT_CONFIG.anonKey,
+        'Content-Type': 'application/json'
+      }, (options && options.headers) || {});
+      const res = await fetch(url, Object.assign({}, options, { headers }));
+      if (!res.ok) {
+        let detail = '';
+        try { detail = await res.text(); } catch (e) { detail = ''; }
+        throw new Error('Supabase ' + res.status + (detail ? ': ' + detail : ''));
+      }
+      const ct = res.headers.get('content-type') || '';
+      if (ct.includes('application/json')) return res.json();
+      return null;
+    }
+
+    async function loadSharedVentNotes() {
+      const rows = await supabaseFetch('/rest/v1/' + encodeURIComponent(VENT_CONFIG.table) + '?select=*&order=created_at.asc');
+      ventNotes = (Array.isArray(rows) ? rows : []).map(normalizeNote).filter(n => n.text.trim());
+    }
+
+    async function createSharedVentNote(payload) {
+      const rows = await supabaseFetch('/rest/v1/' + encodeURIComponent(VENT_CONFIG.table), {
+        method: 'POST',
+        headers: { 'Prefer': 'return=representation' },
+        body: JSON.stringify(payload)
+      });
+      return Array.isArray(rows) && rows[0] ? normalizeNote(rows[0]) : null;
+    }
+
+    function renderVentNotes() {
+      const wall = document.getElementById('vent-wall');
+      const countEl = document.getElementById('vent-count');
+      const topLevel = ventNotes.filter(n => !n.parent_id);
+      const repliesByParent = {};
+      ventNotes.filter(n => n.parent_id).forEach(n => {
+        (repliesByParent[n.parent_id] = repliesByParent[n.parent_id] || []).push(n);
+      });
+      if (countEl) countEl.textContent = String(ventNotes.length);
+
+      const modeLabel = ventMode() === 'shared'
+        ? 'Modo compartido: los mensajes son visibles para todas las personas que visitan esta página.'
+        : 'Modo local (este navegador): para que otras personas lo vean y respondan, configura Supabase en VENT_CONFIG.';
+      setVentStatus(modeLabel, ventMode() === 'shared' ? 'ok' : '');
+
+      if (!topLevel.length) {
+        wall.innerHTML = '<div class="vent-empty">Todavía no hay mensajes. Puedes ser la primera persona en escribir. Si alguien pasa por algo parecido, podrá responderte aquí.</div>';
+        return;
+      }
+
+      const ordered = topLevel.slice().sort((a,b) => String(a.created_at).localeCompare(String(b.created_at))).reverse();
+      wall.innerHTML = ordered.map(n => renderVentNoteCard(n, repliesByParent)).join('');
+    }
+
+    function renderVentNoteCard(n, repliesByParent) {
+      const replies = (repliesByParent[n.id] || []).slice().sort((a,b) => String(a.created_at).localeCompare(String(b.created_at)));
+      const replyCount = replies.length;
+      const replyBox = openReplyId === n.id ? `
+        <div class="vent-reply-box">
+          <label class="field-label" for="reply-text-${escapeHtml(n.id)}">Responder con respeto</label>
+          <textarea id="reply-text-${escapeHtml(n.id)}" maxlength="1200" placeholder="Escribe una respuesta amable. No hace falta tener la solución; a veces basta con acompañar."></textarea>
+          <div class="vent-reply-meta">
+            <input type="text" id="reply-author-${escapeHtml(n.id)}" maxlength="40" placeholder="Tu nombre o anónimo (opcional)" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="submitReply('${escapeHtml(n.id)}')">Publicar respuesta</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleReplyBox(null)">Cancelar</button>
+          </div>
+        </div>` : '';
+
+      const repliesHtml = replies.map(r => `
+        <article class="vent-note is-reply">
+          <div class="vent-note-head">
+            <span class="vent-mood">Respuesta</span>
+            <span class="vent-time">${escapeHtml(r.date || '')}</span>
+          </div>
+          <p>${escapeMultilineHtml(r.text)}</p>
+          <div class="vent-note-footer">
+            <span>${escapeHtml(r.author || 'Anónimo')}</span>
+            <div class="vent-actions-row">
+              <button type="button" class="vent-support ${r.supported ? 'supported' : ''}" onclick="toggleVentSupport('${escapeHtml(r.id)}')" aria-label="Acompañar esta respuesta">Te acompaño${r.supports ? ' · ' + r.supports : ''}</button>
+              <button type="button" class="vent-report-btn" onclick="reportVentNote('${escapeHtml(r.id)}')" aria-label="Avisar sobre esta respuesta">Avisar</button>
+            </div>
+          </div>
+        </article>`).join('');
+
+      return `
+        <article class="vent-note">
+          <div class="vent-note-head">
+            <span class="vent-mood">${escapeHtml(n.mood || 'Desahogo')}</span>
+            <span class="vent-time">${escapeHtml(n.date || '')}</span>
+          </div>
+          <p>${escapeMultilineHtml(n.text)}</p>
+          <div class="vent-note-footer">
+            <span>${escapeHtml(n.author || 'Anónimo')}${replyCount ? ' <span class="reply-count">· ' + replyCount + ' respuesta' + (replyCount === 1 ? '' : 's') + '</span>' : ''}</span>
+            <div class="vent-actions-row">
+              <button type="button" class="vent-support ${n.supported ? 'supported' : ''}" onclick="toggleVentSupport('${escapeHtml(n.id)}')" aria-label="Acompañar este mensaje">Te acompaño${n.supports ? ' · ' + n.supports : ''}</button>
+              <button type="button" class="vent-reply-btn" onclick="toggleReplyBox('${escapeHtml(n.id)}')">Responder</button>
+              <button type="button" class="vent-report-btn" onclick="reportVentNote('${escapeHtml(n.id)}')" aria-label="Avisar sobre este mensaje">Avisar</button>
+            </div>
+          </div>
+          ${replyBox}
+          ${repliesHtml}
+        </article>`;
+    }
+
+    function toggleReplyBox(id) {
+      openReplyId = (openReplyId === id) ? null : id;
+      renderVentNotes();
+      if (openReplyId) {
+        const ta = document.getElementById('reply-text-' + openReplyId);
+        if (ta) ta.focus();
+      }
+    }
+
+    async function addVentNote(e) {
+      if (e) e.preventDefault();
+      const textEl = document.getElementById('vent-text');
+      const authorEl = document.getElementById('vent-author');
+      const moodEl = document.getElementById('vent-mood');
+      const submitBtn = document.getElementById('vent-submit-btn');
+      const text = textEl.value.trim();
+      if (!text) { showToast('Escribe lo que necesites soltar antes de publicarlo.'); return; }
+      const moderationIssue = getModerationIssue(text) || getModerationIssue(authorEl.value || '');
+      if (moderationIssue) { showToast(moderationIssue); setVentStatus(moderationIssue, 'err'); return; }
+      const payload = {
+        parent_id: null,
+        text: text,
+        author: authorEl.value.trim() || 'Anónimo',
+        mood: moodEl.value || 'Necesito soltarlo'
+      };
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        let publishedNote = null;
+        if (ventMode() === 'shared') {
+          const created = await createSharedVentNote(payload);
+          if (created) { ventNotes.push(created); publishedNote = created; }
+          else { await loadSharedVentNotes(); publishedNote = normalizeNote(Object.assign({ id:'(sin id)' }, payload, { date: new Date().toLocaleDateString('es-ES') })); }
+          setVentStatus('Mensaje publicado. Ahora otras personas pueden verlo y responderte.', 'ok');
+        } else {
+          publishedNote = normalizeNote(Object.assign({}, payload, { id: makeLocalId(), date: new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }), created_at: new Date().toISOString(), supports: 0, supported: false }));
+          ventNotes.push(publishedNote);
+          persistVentNotes();
+          setVentStatus('Mensaje guardado en modo local (solo en este dispositivo). Configura Supabase para hacerlo compartido.', '');
+        }
+        textEl.value = '';
+        authorEl.value = '';
+        moodEl.value = 'Necesito soltarlo';
+        updateVentCharCount();
+        renderVentNotes();
+        emailVentPublication(publishedNote, 'message'); // copia por correo (no bloquea)
+      } catch (err) {
+        console.error(err);
+        setVentStatus('No se pudo publicar el mensaje. Revisa la configuración de Supabase o la conexión.', 'err');
+        showToast('No se pudo publicar. Revisa la conexión/configuración.');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    async function submitReply(parentId) {
+      const textEl = document.getElementById('reply-text-' + parentId);
+      const authorEl = document.getElementById('reply-author-' + parentId);
+      const text = textEl ? textEl.value.trim() : '';
+      if (!text) { showToast('Escribe una respuesta antes de publicarla.'); return; }
+      const moderationIssue = getModerationIssue(text) || getModerationIssue(authorEl ? authorEl.value : '');
+      if (moderationIssue) { showToast(moderationIssue); setVentStatus(moderationIssue, 'err'); return; }
+      const payload = {
+        parent_id: parentId,
+        text: text,
+        author: authorEl && authorEl.value.trim() ? authorEl.value.trim() : 'Anónimo',
+        mood: 'Respuesta'
+      };
+      try {
+        let publishedNote = null;
+        if (ventMode() === 'shared') {
+          const created = await createSharedVentNote(payload);
+          if (created) { ventNotes.push(created); publishedNote = created; }
+          else { await loadSharedVentNotes(); publishedNote = normalizeNote(Object.assign({ id:'(sin id)' }, payload, { date: new Date().toLocaleDateString('es-ES') })); }
+          setVentStatus('Respuesta publicada. Gracias por acompañar.', 'ok');
+        } else {
+          publishedNote = normalizeNote(Object.assign({}, payload, { id: makeLocalId(), date: new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }), created_at: new Date().toISOString(), supports: 0, supported: false }));
+          ventNotes.push(publishedNote);
+          persistVentNotes();
+          setVentStatus('Respuesta guardada en modo local. Configura Supabase para hacerla visible a otras personas.', '');
+        }
+        openReplyId = null;
+        renderVentNotes();
+        emailVentPublication(publishedNote, 'reply'); // copia por correo (no bloquea)
+      } catch (err) {
+        console.error(err);
+        setVentStatus('No se pudo publicar la respuesta. Revisa la configuración de Supabase o la conexión.', 'err');
+        showToast('No se pudo publicar la respuesta.');
+      }
+    }
+    async function toggleVentSupport(id) {
+      const note = ventNotes.find(n => n.id === id);
+      if (!note) return;
+      note.supported = !note.supported;
+      note.supports = Math.max(0, (note.supports || 0) + (note.supported ? 1 : -1));
+      renderVentNotes();
+      if (ventMode() === 'shared') {
+        try {
+          await supabaseFetch('/rest/v1/rpc/increment_supports', {
+            method: 'POST',
+            body: JSON.stringify({ message_id: id, delta: note.supported ? 1 : -1 })
+          });
+        } catch (err) {
+          console.error(err);
+          // Fallback por compatibilidad si la RPC no existe aún.
+          try {
+            await supabaseFetch('/rest/v1/' + encodeURIComponent(VENT_CONFIG.table) + '?id=eq.' + encodeURIComponent(id), {
+              method: 'PATCH',
+              headers: { 'Prefer': 'return=minimal' },
+              body: JSON.stringify({ supports: note.supports })
+            });
+          } catch (e2) { console.error(e2); }
+        }
+      } else {
+        persistVentNotes();
+      }
+    }
+
+    async function sendWeb3Form(payload) {
+      if (!VENT_CONFIG.web3formsAccessKey) return { ok:false, skipped:true };
+      try {
+        const resp = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.assign({
+            access_key: VENT_CONFIG.web3formsAccessKey,
+            from_name: 'Web Acompañar en el glioblastoma',
+            email: VENT_CONFIG.reportEmail || ''
+          }, payload))
+        });
+        const data = await resp.json().catch(() => ({}));
+        return { ok: !!(resp.ok && data && data.success), data };
+      } catch (err) {
+        console.error('Web3Forms error', err);
+        return { ok:false, error: err };
+      }
+    }
+
+    async function emailVentPublication(note, kind) {
+      if (!VENT_CONFIG.web3formsAccessKey || !VENT_CONFIG.emailNewMessages) return;
+      const label = kind === 'reply' ? 'Nueva respuesta en el desahogo' : 'Nuevo mensaje en el desahogo';
+      const text =
+        label + '\n\n' +
+        'Autor: ' + (note.author || 'Anónimo') + '\n' +
+        'Fecha: ' + (note.date || '') + '\n' +
+        'Estado/animo: ' + (note.mood || '') + '\n' +
+        'ID: ' + (note.id || '') + '\n' +
+        'Responde a: ' + (note.parent_id || '(mensaje principal)') + '\n' +
+        'Página: ' + window.location.href + '\n\n' +
+        'Mensaje:\n' + (note.text || '');
+      const result = await sendWeb3Form({
+        subject: label,
+        message: text,
+        message_kind: kind,
+        message_id: note.id || '',
+        parent_id: note.parent_id || '',
+        author: note.author || '',
+        message_date: note.date || ''
+      });
+      if (!result.ok && !result.skipped) {
+        showToast('El mensaje se publicó, pero no se pudo enviar la copia por correo.');
+      }
+    }
+
+    async function reportVentNote(id) {
+      const note = ventNotes.find(n => n.id === id);
+      if (!note) return;
+      const reason = prompt('¿Qué te preocupa de este mensaje? (falta de respeto, daño a alguien, spam, datos personales, etc.)');
+      if (reason === null) return;
+
+      // No se guardan reportes en Supabase. Si hay Web3Forms configurado, el aviso llega por email automáticamente.
+      const report = {
+        id: note.id,
+        reason: (reason || '').trim(),
+        author: note.author || '',
+        date: note.date || '',
+        excerpt: (note.text || '').slice(0, 300)
+      };
+
+      if (VENT_CONFIG.web3formsAccessKey && VENT_CONFIG.emailAlerts) {
+        const result = await sendWeb3Form({
+          subject: 'Aviso en Espacio de Desahogo',
+          message:
+            'Aviso sobre un mensaje del Espacio de Desahogo\n\n' +
+            'Motivo: ' + (report.reason || '(sin motivo)') + '\n' +
+            'ID mensaje: ' + report.id + '\n' +
+            'Autor: ' + (report.author || 'Anónimo') + '\n' +
+            'Fecha: ' + (report.date || '') + '\n' +
+            'Página: ' + window.location.href + '\n\n' +
+            'Extracto:\n' + report.excerpt,
+          message_id: report.id,
+          reason: report.reason || '',
+          author: report.author || '',
+          message_date: report.date || '',
+          page: window.location.href
+        });
+        if (result.ok) {
+          showToast('Aviso enviado. Gracias por ayudar a cuidar este espacio.');
+          return;
+        }
+        console.error('Web3Forms error', result.data || result.error);
+        // Si falla el envío automático, se usa el plan de respaldo.
+      }
+
+      const body = 'Aviso sobre mensaje en Espacio de Desahogo%0D%0A%0D%0A'
+        + 'ID: ' + encodeURIComponent(report.id) + '%0D%0A'
+        + 'Motivo: ' + encodeURIComponent(report.reason || '(sin motivo)') + '%0D%0A'
+        + 'Autor: ' + encodeURIComponent(report.author) + '%0D%0A'
+        + 'Fecha: ' + encodeURIComponent(report.date) + '%0D%0A'
+        + 'Extracto: ' + encodeURIComponent(report.excerpt);
+      if (VENT_CONFIG.reportEmail) {
+        window.location.href = 'mailto:' + VENT_CONFIG.reportEmail + '?subject=' + encodeURIComponent('Aviso sobre mensaje en desahogo') + '&body=' + body;
+        showToast('Se ha abierto tu correo para avisar de este mensaje.');
+        return;
+      }
+      const text = 'Aviso sobre mensaje\nID: ' + report.id
+        + '\nMotivo: ' + (report.reason || '(sin motivo)')
+        + '\nAutor: ' + report.author
+        + '\nFecha: ' + report.date
+        + '\nExtracto: ' + report.excerpt;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Aviso copiado. Envíalo a la persona responsable de la web para revisarlo.');
+        }).catch(() => { window.prompt('Copia este aviso y envíalo a la persona responsable de la web:', text); });
+      } else {
+        window.prompt('Copia este aviso y envíalo a la persona responsable de la web:', text);
+      }
+    }
+    function clearVentForm() {
+      const textEl = document.getElementById('vent-text');
+      const authorEl = document.getElementById('vent-author');
+      const moodEl = document.getElementById('vent-mood');
+      if (textEl) textEl.value = '';
+      if (authorEl) authorEl.value = '';
+      if (moodEl) moodEl.value = 'Necesito soltarlo';
+      updateVentCharCount();
+    }
+
+    async function refreshVentNotes() {
+      if (ventMode() !== 'shared') { renderVentNotes(); showToast('Modo local: los mensajes solo están en este dispositivo.'); return; }
+      setVentStatus('Actualizando mensajes...', '');
+      try {
+        await loadSharedVentNotes();
+        renderVentNotes();
+        setVentStatus('Mensajes actualizados. Modo compartido activo.', 'ok');
+      } catch (err) {
+        console.error(err);
+        setVentStatus('No se pudieron actualizar los mensajes. Revisa la conexión.', 'err');
+      }
+    }
+
+    async function initVent() {
+      if (ventMode() === 'shared') {
+        setVentStatus('Cargando mensajes compartidos...', '');
+        try {
+          await loadSharedVentNotes();
+          renderVentNotes();
+        } catch (err) {
+          console.error(err);
+          loadLocalVentNotes();
+          renderVentNotes();
+          setVentStatus('No se pudo conectar con Supabase. Se muestran mensajes locales. Revisa VENT_CONFIG.', 'err');
+        }
+      } else {
+        loadLocalVentNotes();
+        renderVentNotes();
+      }
+    }
+
+    // Buscador en la página
+    let pageSearchHits = [];
+    let pageSearchIndex = -1;
+    let pageSearchLastQuery = '';
+
+    function openUrgencyModal() {
+      const modal = document.getElementById('urgency-modal');
+      if (!modal) return;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      const closeBtn = modal.querySelector('.modal-close');
+      if (closeBtn) closeBtn.focus();
+    }
+    function closeUrgencyModal() {
+      const modal = document.getElementById('urgency-modal');
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      const fab = document.querySelector('.emergency-fab');
+      if (fab) fab.focus();
+    }
+    document.addEventListener('click', function(e) {
+      const modal = document.getElementById('urgency-modal');
+      if (!modal || !modal.classList.contains('open')) return;
+      if (e.target === modal) closeUrgencyModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      const modal = document.getElementById('urgency-modal');
+      if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeUrgencyModal();
+    });
+    function togglePageSearch() {
+      const wrap = document.getElementById('page-search');
+      const btn = document.getElementById('search-toggle-btn');
+      const input = document.getElementById('page-search-input');
+      if (!wrap || !btn) return;
+      const willOpen = !wrap.classList.contains('open');
+      wrap.classList.toggle('open', willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) setTimeout(() => input && input.focus(), 30);
+    }
+    function closePageSearch() {
+      const wrap = document.getElementById('page-search');
+      const btn = document.getElementById('search-toggle-btn');
+      if (!wrap || !btn) return;
+      wrap.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+    document.addEventListener('click', function(e) {
+      const wrap = document.getElementById('page-search');
+      if (wrap && wrap.classList.contains('open') && !wrap.contains(e.target)) closePageSearch();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closePageSearch();
+    });
+
+    function clearPageSearch() {
+      const input = document.getElementById('page-search-input');
+      const status = document.getElementById('page-search-status');
+      pageSearchHits.forEach(el => el.classList.remove('search-hit'));
+      pageSearchHits = [];
+      pageSearchIndex = -1;
+      pageSearchLastQuery = '';
+      if (input) input.value = '';
+      if (status) status.textContent = '';
+    }
+
+    function revealElementForSearch(el) {
+      if (!el) return;
+      const details = el.closest('details');
+      if (details) details.open = true;
+      const panel = el.closest('.tab-panel');
+      if (panel && panel.id) {
+        const btn = document.querySelector('.tab-btn[aria-controls="' + panel.id + '"]');
+        if (btn) switchTab(btn, panel.id);
+      }
+    }
+
+    function runPageSearch(step) {
+      const input = document.getElementById('page-search-input');
+      const status = document.getElementById('page-search-status');
+      if (!input || !status) return;
+      const q = (input.value || '').trim().toLowerCase();
+      pageSearchHits.forEach(el => el.classList.remove('search-hit'));
+      if (!q) {
+        pageSearchHits = [];
+        pageSearchIndex = -1;
+        pageSearchLastQuery = '';
+        status.textContent = 'Escribe una palabra para buscar (ej.: heces, fiebre, dexametasona).';
+        return;
+      }
+
+      const sameQuery = q === pageSearchLastQuery;
+      pageSearchLastQuery = q;
+      const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+      const qNorm = norm(q);
+
+      const selectors = 'h1,h2,h3,h4,h5,p,li,summary,td,th,a.btn,.eyebrow,.sheet-field,.sheet-alert,.mini-note,.letter-tag,.start-card,.vent-note-body,.reply-body,.quote-clean,.action-box,.faq-question';
+      const nodes = Array.from(document.querySelectorAll(selectors)).filter(el => {
+        if (el.closest('script,style,.page-search')) return false;
+        const inHiddenTab = !!el.closest('.tab-panel:not(.active)');
+        const inClosedDetails = !!el.closest('details:not([open])');
+        const visible = (el.offsetParent !== null) || getComputedStyle(el).position === 'fixed';
+        if (!visible && !inHiddenTab && !inClosedDetails) return false;
+        const text = norm(el.textContent);
+        return text.length > 0 && text.includes(qNorm);
+      });
+      // Priorizar elementos más específicos / cortos para saltos útiles
+      nodes.sort((a, b) => (a.textContent.length - b.textContent.length));
+      const seen = new Set();
+      pageSearchHits = nodes.filter(el => {
+        const key = el.id || (el.tagName + '|' + (el.textContent || '').trim().slice(0, 80) + '|' + (el.previousElementSibling?.textContent || '').slice(0,20));
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+
+      if (!pageSearchHits.length) {
+        pageSearchIndex = -1;
+        status.textContent = 'No se encontró "' + input.value.trim() + '". Prueba con otra palabra.';
+        return;
+      }
+
+      if (typeof step === 'number') {
+        pageSearchIndex = (pageSearchIndex + step + pageSearchHits.length) % pageSearchHits.length;
+      } else if (sameQuery && pageSearchHits.length > 1) {
+        pageSearchIndex = (pageSearchIndex + 1) % pageSearchHits.length;
+      } else {
+        pageSearchIndex = 0;
+      }
+
+      const target = pageSearchHits[pageSearchIndex];
+      revealElementForSearch(target);
+      requestAnimationFrame(() => {
+        target.classList.add('search-hit');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      status.textContent = 'Resultado ' + (pageSearchIndex + 1) + ' de ' + pageSearchHits.length + ' para "' + input.value.trim() + '". Vuelve a pulsar la lupa para ver el siguiente.';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    try { applyTextSize(localStorage.getItem('mf_large_text') === '1'); } catch (err) { applyTextSize(false); }
+    syncTabs(document.querySelector('.tab-btn.active')?.getAttribute('aria-controls') || 'tab-etapas');
+    initTabsKeyboard();
+    restoreChecklistState('list-questions');
+    restoreChecklistState('list-bag');
+    restoreChecklistState('list-observacion');
+    renderMeds();
+    bindUrgencySheet();
+    initVent();
+    updateVentCharCount();
+  </script>
+</body>
+</html>

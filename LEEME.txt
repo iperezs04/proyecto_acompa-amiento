@@ -1,0 +1,12 @@
+MARÍA FOMBELLA — ESPACIO DE ACOMPAÑAMIENTO
+=========================================
+
+Instrucciones para abrir y usar la web en tu ordenador:
+
+1. Extrae (descomprime) todo el contenido de este archivo ZIP en una carpeta de tu PC.
+2. Haz doble clic sobre el archivo "index.html" para abrir la página en tu navegador (Chrome, Edge, Firefox, Safari).
+3. Para que las dos fotografías de recuerdo se carguen automáticamente al abrir la web:
+   - Guarda tus dos fotos en esta misma carpeta (junto a "index.html") con los nombres exactos:
+     * foto-graduacion.jpg
+     * foto-abrazo.jpg
+   - También puedes seleccionarlas directamente desde los botones "Colocar fotografía" o "Cambiar foto" dentro de la propia página.
